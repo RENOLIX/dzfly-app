@@ -1,5 +1,6 @@
 /* Image PNG du billet (vol) ou du bon de réservation (hôtel), pour « Télécharger ».
-   Dessinée sur un canvas : aucune dépendance, fonctionne hors ligne. */
+   Tout est dessiné sur un canvas, sans librairie, donc ça marche hors ligne.
+   bookingImage() est le dessin de secours ; snapshotTicket() reproduit le billet affiché. */
 const FONT = "'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
 const INK = '#0f1f38';
 const SUB = '#6c7890';
@@ -159,8 +160,8 @@ export async function bookingImage(model, { logo = 'assets/logo-original.png' } 
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Image IDENTIQUE au billet affiché dans l'application : on redessine l'élément tel qu'il est
-   rendu à l'écran (positions, polices, couleurs, icônes, encoches, code-barres), en haute définition.
+   Copie du billet affiché dans l'application : on relit chaque élément à l'écran (position,
+   police, couleur) et on le redessine en haute définition, icônes, encoches et code-barres compris.
    --------------------------------------------------------------------------------------------- */
 const px = (v) => parseFloat(v) || 0;
 const visibleColor = (c) => c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c);
@@ -185,7 +186,7 @@ function svgImage(svg, scale) {
   clone.setAttribute('height', h);
   clone.removeAttribute('class');
   clone.style.color = cs.color;
-  // traits « non-scaling » : on garde la même épaisseur visuelle en haute définition
+  // traits « non-scaling » : on multiplie leur épaisseur pour qu'ils restent pareils en haute définition
   clone.querySelectorAll('[vector-effect]').forEach((n) => {
     const sw = px(n.getAttribute('stroke-width') || 1);
     n.setAttribute('stroke-width', sw * scale);
@@ -283,8 +284,8 @@ async function flush(ctx, jobs) {
 }
 
 /**
- * Photo du billet tel qu'il est affiché : fond ciel + logo DZ FLY + billet (avec encoches et ombre).
- * root : l'élément .tk ; cuts : centres verticaux des encoches (px, relatifs au billet).
+ * Image du billet tel qu'il est affiché : fond ciel, logo DZ FLY, puis le billet avec ses encoches et son ombre.
+ * root : l'élément .tk. notch : rayon des encoches, en px.
  */
 export async function snapshotTicket(root, { scale = 3, notch = 12, bg = 'assets/account-sky.webp', logo = 'assets/logo-original.png' } = {}) {
   await document.fonts?.ready;

@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="DZ FLY">
   <meta name="format-detection" content="telephone=no">
   <script>
-    /* Premier lancement : l'écran de bienvenue s'affiche dès la première image, avant l'accueil */
+    /* Au premier lancement, on marque la page tout de suite pour que l'écran de bienvenue passe avant l'accueil */
     try { if (!JSON.parse(localStorage.getItem('dzfly-app-onboarded'))) document.documentElement.classList.add('dz-first'); }
     catch (e) { document.documentElement.classList.add('dz-first'); }
   </script>
@@ -25,9 +25,9 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="takeoff.css">
   <link rel="stylesheet" href="app/app.css">
-<link rel="stylesheet" href="app-shell.css?v=mxb5jswf">
-<script src="glass-surface.js?v=mxb5jswf" defer></script>
-<script src="app-shell.js?v=mxb5jswf" defer></script>
+<link rel="stylesheet" href="app-shell.css?v=mxbulbts">
+<script src="glass-surface.js?v=mxbulbts" defer></script>
+<script src="app-shell.js?v=mxbulbts" defer></script>
 </head>
 <body class="dz-body">
   <div class="onb" id="dz-onb" role="dialog" aria-modal="true" aria-label="Bienvenue sur DZ FLY">

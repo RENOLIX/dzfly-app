@@ -1,7 +1,7 @@
-/* DZ FLY — application de réservation.
+/* DZ FLY, application de réservation.
  * Écrans : accueil (vols / hébergement), résultats, détail du vol, passagers, sièges, récapitulatif,
- * paiement, billet, hôtels, Mes voyages, Aide, premier lancement.
- * Données : ./api.mjs (format API Amadeus — données de démonstration en attendant la vraie API). */
+ * paiement, billet, hôtels, voyages, aide, profil, premier lancement.
+ * Les données viennent de ./api.mjs, au format de l'API Amadeus, générées sur le téléphone en attendant la vraie API. */
 import * as api from './api.mjs';
 import { bookingImage, snapshotTicket } from './ticket-image.mjs';
 import { scrollToElement } from './blocks.mjs';
@@ -178,8 +178,6 @@ function push(name, params = {}) {
   const prev = stack[stack.length - 1];
   stack.push({ name, el, def, params });
   requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('is-in'); prev?.el.classList.add('is-under'); }));
-  // l'écran du dessous ne coûte plus rien une fois recouvert (fluidité)
-  if (prev) prev.hideTimer = setTimeout(() => { if (prev.el.classList.contains('is-under')) prev.el.style.visibility = 'hidden'; }, 480);
   history.pushState({ dz: stack.length }, '');
   chrome();
   def.mounted?.(el, params);
@@ -192,7 +190,7 @@ function popTo(depth) {
     setTimeout(() => top.el.remove(), 460);
   }
   const top = stack[stack.length - 1];
-  if (top) { clearTimeout(top.hideTimer); top.el.style.visibility = ''; top.el.classList.remove('is-under'); }
+  if (top) { top.el.classList.remove('is-under'); top.el._refresh?.(); }
   chrome();
 }
 addEventListener('popstate', (e) => {
@@ -211,17 +209,13 @@ function chrome() {
   const first = document.documentElement.classList.contains('dz-first');
   window.DZTabbar?.hide(first || Boolean(top && !top.def.tab));
   window.DZTabbar?.select(top?.def.tab || S.mode);
-  // la page d'accueil derrière ne défile plus quand un écran est ouvert
+  // l'accueil ne défile plus derrière un écran ouvert, et ses animations se mettent en pause.
+  // Il reste affiché dessous : le masquer obligeait à tout redessiner au retour, d'où un accroc.
   document.documentElement.classList.toggle('dz-lock', Boolean(top));
-  // …et n'est plus dessinée une fois recouverte : rien ne tourne derrière (fluidité)
-  const homeEl = document.getElementById('dz-home');
-  clearTimeout(chrome.t);
-  if (top) chrome.t = setTimeout(() => { if (stack.length && homeEl) homeEl.style.visibility = 'hidden'; }, 480);
-  else if (homeEl) homeEl.style.visibility = '';
 }
 document.addEventListener('click', (e) => { if (e.target.closest('.scr [data-back]')) back(); });
 
-/* Onglets de la barre de navigation (la barre elle-même n'est pas modifiée) */
+/* Onglets de la barre du bas */
 function tab(name) {
   const top = stack[stack.length - 1];
   if ((name === 'trips' || name === 'help') && top?.name === name) return;
@@ -285,33 +279,50 @@ function renderStaySearch(err = '') {
 }
 const OFFER_DEST = [['CDG', 'assets/destination-paris.webp'], ['IST', 'assets/destination-istanbul.webp'], ['DXB', 'assets/dubai.jpg'], ['BCN', 'assets/destination-barcelone.webp'], ['JED', 'assets/destination-djeddah.webp'], ['CAI', 'assets/destination-le-caire.webp'], ['DOH', 'assets/destination-doha.webp'], ['KUL', 'assets/destination-kuala-lumpur.webp']];
 const STAY_CITIES = [['IST', 'assets/istanbul.jpg'], ['DXB', 'assets/dubai.jpg'], ['CDG', 'assets/paris.jpg'], ['DPS', 'assets/bali.jpg'], ['ALG', 'assets/menu-alger.webp'], ['BCN', 'assets/destination-barcelone.webp']];
+/* Les cartes déjà construites sont gardées : en repassant de Vols à Hébergement, on remet les mêmes
+   éléments (photos déjà décodées) au lieu de tout reconstruire. */
+const offerCache = new Map();
+function showOffers(row, key, html) {
+  let nodes = offerCache.get(key);
+  if (!nodes) {
+    const box = document.createElement('div');
+    box.innerHTML = html;
+    nodes = [...box.children];
+    offerCache.set(key, nodes);
+  }
+  row.replaceChildren(...nodes);
+  row.scrollLeft = 0;
+}
 async function renderOffers() {
   const row = $('#offer-row');
+  const key = S.mode === 'flights' ? `f|${S.search.origin}|${S.search.departure}` : `s|${S.stay.checkIn}|${S.stay.checkOut}|${S.stay.adults}|${S.stay.rooms}`;
   if (S.mode === 'flights') {
     const from = S.search.origin;
     $('#offers-title').textContent = 'Offres de vols';
     $('#offers-sub').textContent = `Depuis ${api.airport(from)?.city || from} · ${dShort(S.search.departure)}`;
-    row.innerHTML = OFFER_DEST.filter(([c]) => c !== from).map(([code, img]) => {
+    if (offerCache.has(key)) { showOffers(row, key); return; }
+    showOffers(row, key, OFFER_DEST.filter(([c]) => c !== from).map(([code, img]) => {
       const res = api.flightOffersSync({ originLocationCode: from, destinationLocationCode: code, departureDate: S.search.departure, adults: 1, travelClass: 'ECONOMY' });
       const v = res.data.map(api.viewOffer).sort((a, b) => a.total - b.total)[0];
       if (!v) return '';
-      return `<button class="offer" type="button" data-offer="${code}"><img src="${img}" alt="" loading="lazy" decoding="async">
+      return `<button class="dz-offer" type="button" data-offer="${code}"><img src="${img}" alt="" loading="lazy" decoding="async">
         <span class="offer-top"><span class="glass-pill">${ic('plane')}${esc(v.carrier.name)}</span><span class="glass-pill">${money(v.total)}</span></span>
         <span class="offer-bottom glass-dark"><span><b>${hm(v.dep)}</b><small>${v.from} · ${dShort(v.dep)}</small></span><span class="ob-mid">${ic('plane')}${dur(v.minutes)}</span><span class="ob-r"><b>${hm(v.arr)}</b><small>${v.to} · ${dShort(v.arr)}</small></span></span></button>`;
-    }).join('');
+    }).join(''));
   } else {
     $('#offers-title').textContent = 'Séjours à la une';
     $('#offers-sub').textContent = `${dShort(S.stay.checkIn)} → ${dShort(S.stay.checkOut)}`;
+    if (offerCache.has(key)) { showOffers(row, key); return; }
     const cards = await Promise.all(STAY_CITIES.map(async ([code, img]) => {
       const res = await api.searchHotelOffers({ cityCode: code, checkInDate: S.stay.checkIn, checkOutDate: S.stay.checkOut, adults: S.stay.adults, roomQuantity: S.stay.rooms }, { delay: 0 });
       const best = res.data.map((h) => ({ h, night: +h.offers[0].price.variations.average.base })).sort((a, b) => a.night - b.night)[0];
       const C = api.airport(code);
       if (!best) return '';
-      return `<button class="offer" type="button" data-hoffer="${code}"><img src="${img}" alt="" loading="lazy" decoding="async">
+      return `<button class="dz-offer" type="button" data-hoffer="${code}"><img src="${img}" alt="" loading="lazy" decoding="async">
         <span class="offer-top"><span class="glass-pill">${ic('bed')}${esc(C.city)}</span><span class="glass-pill">dès ${money(best.night)}</span></span>
         <span class="offer-bottom glass-dark"><span><b>${esc(best.h.hotel.displayName)}</b><small>${'★'.repeat(+best.h.hotel.rating)} · ${best.h.hotel.reviewScore}/10 · par nuit</small></span></span></button>`;
     }));
-    if (S.mode === 'stays') row.innerHTML = cards.join('');
+    if (S.mode === 'stays') showOffers(row, key, cards.join(''));
   }
 }
 function checkFlight(s) {
@@ -547,7 +558,7 @@ SCREENS.results = {
       const k = chip.dataset.f;
       if (k === 'bags') { f.bags = !f.bags; apply(); return; }
       if (k === 'stops') optionsSheet('Escales', [['all', 'Toutes'], ['direct', 'Direct uniquement'], ['one', '1 escale maximum']], f.stops, (val) => { f.stops = val; apply(); });
-      if (k === 'time') optionsSheet('Heure de départ', [['all', 'Toute la journée'], ['morning', 'Matin (avant 12 h)'], ['afternoon', 'Après-midi (12 h – 18 h)'], ['evening', 'Soir (après 18 h)']], f.time, (val) => { f.time = val; apply(); });
+      if (k === 'time') optionsSheet('Heure de départ', [['all', 'Toute la journée'], ['morning', 'Matin (avant 12 h)'], ['afternoon', 'Après-midi (de 12 h à 18 h)'], ['evening', 'Soir (après 18 h)']], f.time, (val) => { f.time = val; apply(); });
       if (k === 'carrier') {
         const seen = new Map(all.map((x) => [x.carrier.code, x.carrier.name]));
         optionsSheet('Compagnies', [['all', 'Toutes les compagnies'], ...[...seen].sort((a, b) => a[1].localeCompare(b[1]))], f.carrier, (val) => { f.carrier = val; apply(); });
@@ -622,13 +633,14 @@ SCREENS.flight = {
       <div class="cta-bar"><div class="cta-bar-in"><div class="cta-sum"><span>Total</span><b data-total></b></div><button class="lg-btn lg-btn--blue" type="button" data-next><span>Continuer</span>${ic('right')}</button></div></div>
     </section>`);
     const renderFares = () => {
-      $('.fares', el).innerHTML = fares.map((fa) => `<button class="fare ${fa === F.fare ? 'is-on' : ''}" type="button" data-fare="${fa.key}"><span class="radio"></span><span><b>${fa.label}</b><ul>${fa.perks.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></span><span class="fare-price">${money(fa.total)}</span></button>`).join('');
+      $('.fares', el).innerHTML = F.fares.map((fa) => `<button class="fare ${fa.key === F.fare.key ? 'is-on' : ''}" type="button" data-fare="${fa.key}"><span class="radio"></span><span><b>${fa.label}</b><ul>${fa.perks.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></span><span class="fare-price">${money(fa.total)}</span></button>`).join('');
       $('[data-total]', el).textContent = money(F.fare.total);
     };
     renderFares();
+    el._refresh = renderFares; // prix à jour si un passager a changé de type entre-temps
     el.addEventListener('click', (e) => {
       const fb = e.target.closest('[data-fare]');
-      if (fb) { F.fare = fares.find((x) => x.key === fb.dataset.fare); renderFares(); return; }
+      if (fb) { F.fare = F.fares.find((x) => x.key === fb.dataset.fare); renderFares(); return; }
       if (e.target.closest('[data-next]')) push('travelers');
     });
     return el;
@@ -646,6 +658,60 @@ async function countries() {
   return COUNTRIES;
 }
 const field = (label, attrs, value = '', type = 'text') => `<label class="fld"><span>${label}</span><input type="${type}" value="${esc(value)}" ${attrs}></label>`;
+/* Âge exact au jour du vol, au mois près (calendrier réel, pas une moyenne de 365,25 jours) */
+function ageAt(birth, on) {
+  const b = new Date(`${birth}T00:00:00`);
+  const d = new Date(`${on}T00:00:00`);
+  let months = (d.getFullYear() - b.getFullYear()) * 12 + (d.getMonth() - b.getMonth());
+  if (d.getDate() < b.getDate()) months--;
+  return { years: Math.floor(months / 12), months };
+}
+/* Règle des compagnies : moins de 2 ans = bébé (sur les genoux), 2 à 11 ans = enfant, 12 ans et plus = adulte */
+const typeForAge = (a) => (a.years < 2 ? 'HELD_INFANT' : a.years < 12 ? 'CHILD' : 'ADULT');
+const ageLabel = (a) => {
+  if (a.years >= 2) return plural(a.years, 'an', 'ans');
+  if (a.months < 1) return 'moins d’un mois';
+  if (a.months < 12) return `${a.months} mois`;
+  return a.months % 12 ? `1 an et ${a.months % 12} mois` : '1 an';
+};
+const TYPE_NAME = { ADULT: 'Adulte', CHILD: 'Enfant', HELD_INFANT: 'Bébé' };
+const TYPE_K = { ADULT: 1, CHILD: 0.75, HELD_INFANT: 0.1 }; // mêmes coefficients que api.mjs
+const flightDay = () => F.offer.itineraries[0].segments[0].departure.at.slice(0, 10);
+function birthProblem(birth) {
+  if (!birth) return '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || birth < '1900-01-01') return 'Date de naissance invalide.';
+  if (birth > today) return 'Cette date est dans le futur.';
+  if (birth > flightDay()) return 'Le passager doit être né avant le jour du vol.';
+  return '';
+}
+/* Ligne sous « Passager N » : âge au jour du vol si on le connaît */
+function paxHint(t) {
+  if (t.birth && !birthProblem(t.birth)) {
+    const a = ageAt(t.birth, flightDay());
+    return `${ageLabel(a)} le jour du vol${t.type === 'HELD_INFANT' ? ' · sur les genoux d’un adulte, sans siège' : ''}`;
+  }
+  return 'Nom et prénom comme sur le passeport. La date de naissance règle le type (adulte, enfant ou bébé).';
+}
+/* Change le type d'un passager et recalcule le prix du billet */
+function retypeTraveler(i, type) {
+  if (!F.ownOffer) { F.offer = structuredClone(F.offer); F.ownOffer = true; }
+  const tp = F.offer.travelerPricings;
+  const unit = +tp[0].price.total / TYPE_K[tp[0].travelerType];
+  const ratio = +F.offer.price.base / +F.offer.price.grandTotal;
+  const total = Math.round((unit * TYPE_K[type]) / 100) * 100;
+  tp[i].travelerType = type;
+  tp[i].price = { ...tp[i].price, total: total.toFixed(2), base: Math.round(total * ratio).toFixed(2) };
+  const grand = tp.reduce((s, x) => s + +x.price.total, 0);
+  Object.assign(F.offer.price, { total: grand.toFixed(2), grandTotal: grand.toFixed(2), base: Math.round(grand * ratio).toFixed(2) });
+  F.travelers[i].type = type;
+  F.view = api.viewOffer(F.offer);
+  const key = F.fare.key;
+  F.fares = fareOptions(F.view);
+  F.fare = F.fares.find((f) => f.key === key) || F.fares[0];
+  // un bébé voyage sur les genoux : il libère son siège
+  if (type === 'HELD_INFANT') Object.values(F.seats || {}).forEach((m) => { delete m[F.travelers[i].id]; });
+}
+
 SCREENS.travelers = {
   render() {
     const saved = load('dzfly-app-traveler', null);
@@ -666,16 +732,46 @@ SCREENS.travelers = {
     const drawForms = () => countries().then((list) => {
       const opts = (cur) => list.map(([cc, name]) => `<option value="${cc}" ${cc === cur ? 'selected' : ''}>${esc(name)}</option>`).join('');
       $('.pax-forms', el).innerHTML = F.travelers.map((t, i) => `<div class="card form-card" data-i="${i}">
-        <h3>Passager ${i + 1}</h3><p>${PAX[t.type]} · nom et prénom comme sur le passeport</p>
+        <h3 class="pax-h">Passager ${i + 1}<span class="pax-type" data-type="${t.type}">${TYPE_NAME[t.type]}</span></h3><p data-hint>${paxHint(t)}</p>
         ${people.length ? `<div class="quick"><span>Remplir avec</span><div class="chips quick-chips">${people.map((p, k) => `<button class="chip quick-chip ${p.first === t.first && (p.last || '').toUpperCase() === (t.last || '').toUpperCase() ? 'is-on' : ''}" type="button" data-fill="${k}"><i style="--h:${hueOf(p)}">${esc(initialsOf(p))}</i>${esc(p.first)}</button>`).join('')}</div></div>` : ''}
         <div class="seg-ctl" role="group" aria-label="Civilité"><button type="button" data-title="M" class="${t.title === 'M' ? 'is-on' : ''}">M.</button><button type="button" data-title="MME" class="${t.title === 'MME' ? 'is-on' : ''}">Mme</button></div>
         <div class="fld-row">${field('Prénom', 'data-k="first" autocomplete="given-name" autocapitalize="words"', t.first)}${field('Nom', 'data-k="last" autocomplete="family-name" autocapitalize="characters"', t.last)}</div>
-        <div class="fld-row">${field(t.type === 'ADULT' ? 'Naissance (facult.)' : 'Date de naissance', `data-k="birth" max="${today}"`, t.birth, 'date')}
+        <div class="fld-row">${field('Date de naissance', `data-k="birth" min="1900-01-01" max="${today}"`, t.birth, 'date')}
         <label class="fld"><span>Nationalité</span><select data-k="nationality">${opts(t.nationality)}</select></label></div>
+        <p class="fld-msg" data-birth-msg hidden></p>
         ${field('N° de passeport (facultatif)', 'data-k="passport" autocapitalize="characters"', t.passport)}
       </div>`).join('');
     });
-    drawForms();
+    /* Le type (adulte, enfant, bébé) suit la date de naissance ; le prix est recalculé s'il change */
+    const refreshHead = (i) => {
+      const card = $(`[data-i="${i}"]`, el);
+      if (!card) return;
+      const t = F.travelers[i];
+      const b = $('.pax-type', card);
+      b.dataset.type = t.type;
+      b.textContent = TYPE_NAME[t.type];
+      $('[data-hint]', card).textContent = paxHint(t);
+    };
+    const checkBirth = (i, quiet = false) => {
+      const t = F.travelers[i];
+      const card = $(`[data-i="${i}"]`, el);
+      const prob = birthProblem(t.birth);
+      if (card) {
+        const msg = $('[data-birth-msg]', card);
+        msg.textContent = prob;
+        msg.hidden = !prob;
+        $('[data-k="birth"]', card).closest('.fld').classList.toggle('is-bad', Boolean(prob));
+      }
+      if (prob || !t.birth) { refreshHead(i); return; }
+      const type = typeForAge(ageAt(t.birth, flightDay()));
+      if (type !== t.type) {
+        retypeTraveler(i, type);
+        if (!quiet) toast(`${t.first || `Passager ${i + 1}`} voyagera comme ${TYPE_NAME[type].toLowerCase()}. Nouveau prix du billet : ${money(F.fare.total)}.`);
+        card?.animate([{ boxShadow: '0 0 0 3px rgba(22,103,240,.35)' }, { boxShadow: '0 0 0 0 rgba(22,103,240,0)' }], { duration: 700 });
+      }
+      refreshHead(i);
+    };
+    drawForms().then(() => F.travelers.forEach((t, i) => { if (t.birth) checkBirth(i, true); }));
     el.addEventListener('input', (e) => {
       const inp = e.target;
       const card = inp.closest('[data-i]');
@@ -683,7 +779,13 @@ SCREENS.travelers = {
       if (inp.dataset.c) F.contact[inp.dataset.c] = inp.value.trim();
       inp.closest('.fld')?.classList.remove('is-bad');
     });
-    el.addEventListener('change', (e) => { const inp = e.target; const card = inp.closest('[data-i]'); if (card && inp.dataset.k) F.travelers[+card.dataset.i][inp.dataset.k] = inp.value; });
+    el.addEventListener('change', (e) => {
+      const inp = e.target;
+      const card = inp.closest('[data-i]');
+      if (!card || !inp.dataset.k) return;
+      F.travelers[+card.dataset.i][inp.dataset.k] = inp.value;
+      if (inp.dataset.k === 'birth') checkBirth(+card.dataset.i);
+    });
     el.addEventListener('click', (e) => {
       const tb = e.target.closest('[data-title]');
       if (tb) { const card = tb.closest('[data-i]'); F.travelers[+card.dataset.i].title = tb.dataset.title; $$('[data-title]', card).forEach((b) => b.classList.toggle('is-on', b === tb)); return; }
@@ -692,24 +794,34 @@ SCREENS.travelers = {
         const i = +fb.closest('[data-i]').dataset.i;
         const p = people[+fb.dataset.fill];
         Object.assign(F.travelers[i], { title: p.title || 'M', first: p.first, last: (p.last || '').toUpperCase(), birth: p.birth || '', nationality: p.nationality || 'DZ', passport: p.passport || '' });
-        drawForms().then(() => { const c = $(`[data-i="${i}"]`, el); c?.animate([{ boxShadow: '0 0 0 3px rgba(22,103,240,.35)' }, { boxShadow: '0 0 0 0 rgba(22,103,240,0)' }], { duration: 700 }); });
+        drawForms().then(() => {
+          checkBirth(i);
+          $(`[data-i="${i}"]`, el)?.animate([{ boxShadow: '0 0 0 3px rgba(22,103,240,.35)' }, { boxShadow: '0 0 0 0 rgba(22,103,240,0)' }], { duration: 700 });
+        });
         return;
       }
       if (!e.target.closest('[data-next]')) return;
       const bad = [];
-      const dep = F.offer.itineraries[0].segments[0].departure.at.slice(0, 10);
-      const age = (b) => (new Date(dep) - new Date(b)) / (365.25 * 864e5);
       F.travelers.forEach((t, i) => {
         const card = $(`[data-i="${i}"]`, el);
         if (!/^[\p{L}' -]{2,}$/u.test(t.first)) bad.push($('[data-k="first"]', card));
         if (!/^[\p{L}' -]{2,}$/u.test(t.last)) bad.push($('[data-k="last"]', card));
-        if (t.type === 'CHILD' && !(t.birth && age(t.birth) >= 2 && age(t.birth) < 12)) bad.push($('[data-k="birth"]', card));
-        if (t.type === 'HELD_INFANT' && !(t.birth && age(t.birth) >= 0 && age(t.birth) < 2)) bad.push($('[data-k="birth"]', card));
+        const prob = birthProblem(t.birth) || (!t.birth && t.type !== 'ADULT' ? 'Obligatoire pour un enfant ou un bébé.' : '');
+        if (prob) {
+          const msg = $('[data-birth-msg]', card);
+          msg.textContent = prob;
+          msg.hidden = false;
+          bad.push($('[data-k="birth"]', card));
+        }
       });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.contact.email)) bad.push($('[data-c="email"]', el));
       if ((F.contact.phone.match(/\d/g) || []).length < 9) bad.push($('[data-c="phone"]', el));
       bad.filter(Boolean).forEach((inp) => inp.closest('.fld').classList.add('is-bad'));
       if (bad.length) { toast('Vérifiez les champs en rouge.'); bad[0]?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      const adults = F.travelers.filter((t) => t.type === 'ADULT').length;
+      const babies = F.travelers.filter((t) => t.type === 'HELD_INFANT').length;
+      if (!adults) { toast('Il faut au moins un adulte de 12 ans ou plus le jour du vol.'); return; }
+      if (babies > adults) { toast('Chaque bébé voyage sur les genoux d’un adulte : il faut au moins autant d’adultes que de bébés.'); return; }
       { const me = loadMe(); if (!okName(me.first) || (me.first === F.travelers[0].first && me.last.toUpperCase() === F.travelers[0].last.toUpperCase())) save('dzfly-app-traveler', { ...me, first: F.travelers[0].first, last: F.travelers[0].last, title: F.travelers[0].title, email: F.contact.email, phone: F.contact.phone }); else save('dzfly-app-traveler', { ...me, email: me.email || F.contact.email, phone: (me.phone || '').trim().length > 5 ? me.phone : F.contact.phone }); }
       push('seats');
     });
@@ -1046,23 +1158,23 @@ SCREENS.trips = {
 /* ---------- Aide ---------- */
 const FAQ = [
   ['Comment réserver un vol ?', 'Choisissez le départ, la destination, la date et les passagers, puis « Rechercher des vols ». Sélectionnez un vol, un tarif, renseignez les passagers, choisissez vos sièges et confirmez le paiement.'],
-  ['Les vols et les prix sont-ils réels ?', 'Les vols affichés proviennent de notre système de réservation. Le prix total, taxes incluses, est confirmé avant le paiement.'],
+  ['Les horaires et les prix sont-ils définitifs ?', 'Ils sont donnés à titre indicatif. Le prix total, taxes incluses, est confirmé juste avant le paiement.'],
   ['Quels moyens de paiement seront acceptés ?', 'Carte CIB et carte Edahabia (paiement sur la page sécurisée SATIM), ou espèces en agence DZ FLY.'],
-  ['Puis-je choisir mon siège ?', 'Oui, après la saisie des passagers. Les sièges en pointillés (places avant, sorties de secours) ont un supplément. Le bouton siège en haut à droite les attribue automatiquement.'],
-  ['Où retrouver mon billet ?', 'Dans l’onglet « Voyages ». Ouvrez une réservation pour afficher le billet et le télécharger en image dans Téléchargements/DZ FLY.'],
+  ['Puis-je choisir mon siège ?', 'Oui, après la saisie des passagers. Les places à l’avant et aux sorties de secours coûtent un supplément, affiché quand vous les touchez. Le bouton en haut à droite place tout le monde automatiquement.'],
+  ['Où retrouver mon billet ?', 'Dans l’onglet « Voyages ». Ouvrez la réservation pour voir le billet et le télécharger en image : il arrive dans Téléchargements/DZ FLY sur Android, dans Photos sur iPhone.'],
   ['Puis-je annuler une réservation ?', 'Ouvrez la réservation dans « Voyages » puis touchez la corbeille. Les conditions dépendent du tarif choisi (Light, Classic ou Flex).'],
-  ['Mes données sont-elles envoyées quelque part ?', 'Vos réservations et les informations des passagers sont conservées sur ce téléphone.']
+  ['Mes données sont-elles envoyées quelque part ?', 'Non. Vos réservations, votre profil et vos membres restent sur ce téléphone.']
 ];
 SCREENS.help = {
   tab: 'help',
   render() {
     return node(`<section aria-label="Aide"><div class="scr-body" style="padding-top:22px"><h1 class="big-title">Aide</h1>
-      ${FAQ.map(([q, a]) => `<details class="card faq"><summary>${esc(q)}${ic('chev')}</summary><p>${esc(a)}</p></details>`).join('')}
+      ${FAQ.map(([q, a]) => `<details class="card dz-faq"><summary>${esc(q)}${ic('chev')}</summary><p>${esc(a)}</p></details>`).join('')}
       <p class="note">DZ FLY · version 1.2.0</p></div></section>`);
   }
 };
 
-/* ---------- Profil (dans l'application : pas de rechargement) ---------- */
+/* ---------- Profil : un écran de l'app, il s'ouvre sans recharger la page ---------- */
 const RELATIONS = ['Conjoint(e)', 'Enfant', 'Parent', 'Frère / sœur', 'Ami(e)', 'Autre'];
 const loadMe = () => ({ title: 'M', first: '', last: '', email: '', phone: '+213 ', birth: '', nationality: 'DZ', passport: '', ...(load('dzfly-app-traveler', null) || {}) });
 const loadMembers = () => load('dzfly-app-members', []) || [];
@@ -1205,7 +1317,7 @@ SCREENS.hotels = {
     let all = [];
     let sort = 'best';
     const el = node(`<section aria-label="Hébergements disponibles">${appBar('Hébergements')}<div class="scr-body">
-      <p class="route-line"><b>${esc(C.city)}</b><span>· ${dShort(st.checkIn)} → ${dShort(st.checkOut)} · ${plural(nights, 'nuit', 'nuits')} · ${plural(st.adults, 'voyageur', 'voyageurs')}</span></p>
+      <p class="dz-route"><b>${esc(C.city)}</b><span>· ${dShort(st.checkIn)} → ${dShort(st.checkOut)} · ${plural(nights, 'nuit', 'nuits')} · ${plural(st.adults, 'voyageur', 'voyageurs')}</span></p>
       <div class="chips">${[['best', 'Recommandés'], ['price', 'Prix'], ['score', 'Note'], ['stars', 'Étoiles']].map(([k, l]) => `<button class="chip ${k === sort ? 'is-on' : ''}" type="button" data-sort="${k}">${l}</button>`).join('')}</div>
       <div class="list"><div class="skel" style="height:280px"></div><div class="skel" style="height:280px"></div></div></div></section>`);
     const draw = () => {
@@ -1306,7 +1418,7 @@ SCREENS.hguests = {
   }
 };
 
-/* ---------- Premier lancement : l'écran est déjà dans la page (affiché dès la première image) ---------- */
+/* ---------- Premier lancement : l'écran de bienvenue est dans le HTML, donc visible dès la première image ---------- */
 const onb = $('#dz-onb');
 const firstRun = document.documentElement.classList.contains('dz-first');
 function wireOnboarding() {
@@ -1327,7 +1439,7 @@ function fillOnboardingCard() {
 }
 wireOnboarding();
 
-/* Sélecteur Vols / Hébergement en haut de l'accueil (pastille qui glisse, comme sur le site) */
+/* Sélecteur Vols / Hébergement en haut de l'accueil, avec la pastille qui glisse du site */
 home.addEventListener('click', (e) => {
   const b = e.target.closest('[data-svc]');
   if (!b || b.dataset.svc === S.mode) return;

@@ -1,5 +1,5 @@
-/* DZ FLY — fonctionnement hors ligne (iPhone / navigateur). Réseau d'abord, copie locale si pas de réseau. */
-const CACHE = 'dzfly-v3';
+/* DZ FLY hors ligne (iPhone et navigateur) : on essaie le réseau, sinon on sert la copie gardée sur l'appareil. */
+const CACHE = 'dzfly-v4';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

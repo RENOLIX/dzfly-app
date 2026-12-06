@@ -1,12 +1,12 @@
-/* DZ FLY — couche de données de l'application.
+/* DZ FLY : données de l'application.
  *
- * MODE 'demo' (actuel) : tout est généré sur le téléphone, sans réseau, au FORMAT de l'API
- * Amadeus Self-Service (Flight Offers Search, SeatMap Display, Flight Create Orders, Hotel Search…).
- * Les écrans ne lisent que ces réponses « façon Amadeus » : pour passer au vrai, il suffira de
- * remplacer les fonctions marquées AMADEUS par des appels à VOTRE serveur (qui garde les clés
- * Amadeus secrètes — elles ne doivent jamais être dans l'application). Voir AMADEUS.md.
+ * En mode 'demo' (le mode actuel), tout est généré sur le téléphone, sans réseau, au format de
+ * l'API Amadeus Self-Service (Flight Offers Search, SeatMap Display, Flight Create Orders, Hotel Search…).
+ * Les écrans ne lisent que ces réponses. Pour passer au vrai service, on remplace les fonctions
+ * marquées AMADEUS par des appels à votre serveur ; c'est lui qui garde les clés Amadeus, qui ne
+ * doivent jamais se trouver dans l'application. Voir AMADEUS.md.
  *
- * Aucune de ces données n'est réelle : horaires, prix, places et réservations sont fictifs.
+ * Les horaires, prix, places et réservations produits ici sont fictifs.
  */
 export const CONFIG = { mode: 'demo', backend: '', currency: 'DZD' };
 
@@ -212,7 +212,7 @@ function basePrice(dist, carrier, r, daysAhead) {
 function buildItinerary(O, D, dateISO, offerR, carrier, via, depMinute) {
   const legs = via ? [[O, via], [via, D]] : [[O, D]];
   const segments = [];
-  let clockUTC = depMinute - utcOffset(O) * 60; // minutes since 00:00 UTC of the date
+  let clockUTC = depMinute - utcOffset(O) * 60; // minutes depuis 00:00 UTC ce jour-là
   let total = 0;
   legs.forEach(([A, B], i) => {
     const plan = legPlan(A, B, carrier, offerR);
@@ -427,7 +427,7 @@ export async function createFlightOrder({ offer, travelers, seats, contact, paym
 /* ---------- Hôtels (AMADEUS : Hotel List + Hotel Search v3 + Hotel Booking) ---------- */
 const HOTEL_WORDS = ['Azur', 'Horizon', 'Les Oliviers', 'Belvédère', 'Corniche', 'Atlas', 'Lumière', 'Sable d’Or', 'Cèdre', 'Jasmin', 'Les Palmiers', 'Panorama', 'Riviera', 'Les Ambassadeurs', 'Saphir', 'Méridienne'];
 const HOTEL_TYPES = ['Hôtel', 'Grand Hôtel', 'Résidence', 'Suites', 'Hôtel Boutique', 'Palace', 'Riad', 'Appart’hôtel'];
-/* Photos : celles de l'hôtel (piscine, terrasse) + celle de la ville quand on l'a. Jamais la photo d'une autre ville. */
+/* Photos d'hôtel (piscine, terrasse), plus celle de la ville quand on en a une. Un hôtel ne montre jamais la photo d'une autre ville. */
 const HOTEL_PHOTOS = ['assets/hero-stays.webp', 'assets/hero-stays-mobile.webp'];
 const CITY_PHOTOS = {
   IST: ['assets/istanbul.jpg', 'assets/destination-istanbul.webp'], SAW: ['assets/istanbul.jpg', 'assets/destination-istanbul.webp'],

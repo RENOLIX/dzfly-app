@@ -1,4 +1,4 @@
-/* Couche « application » DZ FLY : barre d'onglets avec sélection en verre liquide + transitions. */
+/* Couche « application » DZ FLY : barre d'onglets avec sélection en verre liquide, et transitions. */
 (() => {
   'use strict';
   if (window.__dzShell) return;
@@ -67,8 +67,8 @@
     /* Verre GlassSurface (NStore) en mode lentille : bord bombé qui courbe le contour de la barre
        et le décompose en arc-en-ciel (rouge / vert / bleu déviés différemment), centre plat et net.
        Taille fixe : la carte est calculée une seule fois. */
-    /* Le bord du verre montre et courbe la VRAIE page derrière (ciel, blanc, photos…) : il suit le fond.
-       Dispersion faible, comme un vrai verre : les couleurs ne viennent que du décor, aucune bande inventée. */
+    /* Le bord du verre montre la page qui est derrière (ciel, blanc, photos…) et la courbe.
+       La dispersion reste faible pour que les couleurs viennent du décor et non d'une bande ajoutée. */
     const LENS = { depth: 4.6, depthX: 3.4, bevel: 16, power: 2, dispersion: 0.06 };
     const glass = window.DZGlass
       ? window.DZGlass.create(glassEl, { borderRadius: 999, displace: 0.2, backgroundOpacity: 0, saturation: 1.4, lens: LENS })
@@ -90,11 +90,11 @@
       g: 0, gv: 0,                     // gonflement du verre (0 = pilule plate, 1 = verre liquide)
       holding: false, pulseUntil: 0, raf: 0, last: 0, width: 0, visible: false
     };
-    /* Pilule au repos : exactement centrée sur son onglet et un peu plus étroite que lui
-       (2 px de marge de chaque côté) : elle ne touche jamais l'onglet voisin. */
+    /* Au repos, la pilule est centrée sur son onglet avec 2 px de marge de chaque côté,
+       pour ne pas toucher l'onglet voisin. */
     const PILL_GAP = 2;
     const geom = (b) => {
-      /* mesures exactes (au dixième de pixel) pour un centrage parfait */
+      /* mesures au dixième de pixel pour centrer la pilule */
       const br = bar.getBoundingClientRect();
       const tr = b.getBoundingClientRect();
       return { w: tr.width - PILL_GAP * 2, x: tr.left - br.left - bar.clientLeft + PILL_GAP };
@@ -104,7 +104,7 @@
       const dir = Math.sign(S.v) || 1;
       pos.style.transform = `translate3d(${S.x}px,0,0)`;
       const g = clamp(S.g, -0.2, 1.25);
-      /* La pilule disparaît quand le verre apparaît : le verre la REMPLACE (pas de pilule visible dedans). */
+      /* La pilule s'efface quand le verre apparaît, pour qu'on ne la voie pas à travers. */
       pill.style.opacity = String(clamp(1 - g * 2.2, 0, 1));
       pill.style.transform = `scale(${1 + stretch * 0.6}, ${1 - stretch * 0.25})`;
       /* Le verre part exactement de la taille de la pilule et gonfle jusqu'à déborder de la barre. */
@@ -143,7 +143,7 @@
     function sizeLens() {
       const w = geom(tabs[0]).w;
       if (w !== S.width) { S.width = w; pos.style.width = w + 'px'; }
-      /* tailles mises en cache : aucune mesure pendant l'animation (fluidité) */
+      /* tailles mises en cache : on ne mesure rien pendant l'animation */
       S.gw = glassEl.offsetWidth; S.gh = glassEl.offsetHeight; S.ph = pos.offsetHeight;
     }
     function moveLens(name, animate = true) {
@@ -281,7 +281,7 @@
       pos.style.opacity = '0';
     }
 
-    /* Commandes pour l'application : la barre garde exactement son apparence et son effet */
+    /* Commandes utilisées par les écrans de réservation */
     window.DZTabbar = {
       select: (name) => { if (name && name !== current) select(name); },
       hide: (v) => bar.classList.toggle('dz-tabbar--hidden', Boolean(v)),

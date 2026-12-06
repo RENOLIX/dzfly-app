@@ -1,5 +1,5 @@
-/* DZ FLY — application (écrans de réservation). Les deux blocs du site gardés tels quels
-   (« Votre prochaine histoire commence ici » et « Prêt à changer d'horizon ») utilisent style.css du site. */
+/* DZ FLY, écrans de réservation. Les deux blocs repris du site (« Votre prochaine histoire commence ici »
+   et « Prêt à changer d'horizon ») gardent leur style dans style.css. */
 :root {
   --bg: #eceff4;
   --card: #fff;
@@ -20,7 +20,7 @@
 }
 html { scroll-behavior: auto; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 body.dz-body { overscroll-behavior: none; }
-/* Pages fixes : rien ne défile derrière (bienvenue, écran ouvert par-dessus l'accueil) */
+/* Bienvenue ou écran ouvert par-dessus l'accueil : la page derrière ne défile pas */
 html.dz-first, html.dz-first body, html.dz-lock, html.dz-lock body { overflow: hidden; height: 100%; }
 html:not(.dz-first) .onb { display: none; }
 html.dz-first #dz-app { visibility: hidden; }
@@ -69,7 +69,7 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .search-zone { padding: 0 16px; scroll-margin-top: 16px; }
 .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
 
-/* Carte de recherche (comme le modèle : SIN ✈ DAC + 3 pastilles + bouton) */
+/* Carte de recherche du modèle : SIN ✈ DAC, trois pastilles, bouton */
 .sc { padding: 18px 16px 16px; animation: dz-rise .45s var(--ease) both; }
 .sc-route { display: grid; grid-template-columns: 1fr 92px 1fr; align-items: center; background: var(--soft); border-radius: 20px; padding: 14px 14px 12px; }
 .sc-ap { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; min-width: 0; }
@@ -113,13 +113,13 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .sec-head small { color: var(--sub); font-size: 12px; }
 .offer-row { display: flex; gap: 14px; overflow-x: auto; padding: 2px 16px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .offer-row::-webkit-scrollbar { display: none; }
-.offer {
+.dz-offer {
   position: relative; flex: 0 0 82%; max-width: 360px; height: 196px; border: 0; padding: 0; border-radius: 24px; overflow: hidden; cursor: pointer;
   scroll-snap-align: center; box-shadow: var(--shadow); background: #b9cde3; transition: transform .4s var(--spring); text-align: left; color: #fff;
 }
-.offer:active { transform: scale(.97); }
-.offer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 20, 50, .05) 30%, rgba(0, 20, 50, .45)); }
+.dz-offer:active { transform: scale(.97); }
+.dz-offer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dz-offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 20, 50, .05) 30%, rgba(0, 20, 50, .45)); }
 .offer-top { position: absolute; z-index: 1; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
 .offer-bottom { position: absolute; z-index: 1; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 14px; border-radius: 18px; }
 .offer-bottom b { display: block; font-size: 17px; font-weight: 750; }
@@ -127,7 +127,7 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .ob-mid { text-align: center; font-size: 11px; }
 .ob-mid .ic { width: 17px; height: 17px; transform: rotate(45deg); display: block; margin: 0 auto 2px; }
 .ob-r { text-align: right; }
-/* Verre des photos : flou + blanc translucide + fin bord blanc, sans déformation */
+/* Verre posé sur les photos : flou, blanc translucide, fin bord blanc */
 .glass-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 650; color: #fff;
   background: rgba(255, 255, 255, .26);
@@ -144,12 +144,12 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 }
 .glass-card--strong { background: rgba(255, 255, 255, .84); }
 
-/* Blocs gardés du site : on les laisse vivre avec leur propre style */
+/* Blocs repris du site, avec leur propre style */
 .home .destinations, .home .takeoff { margin-top: 34px; }
 .signature { margin: 28px 22px 0; color: var(--faint); font-size: 12px; line-height: 1.5; text-align: center; letter-spacing: .2px; }
 .signature strong { color: var(--sub); font-weight: 750; }
 
-/* ---------- Boutons comme sur les photos : pilule bleue unie, ou verre translucide sur photo ---------- */
+/* ---------- Boutons : pilule bleue unie, ou verre translucide sur une photo ---------- */
 .lg-btn {
   position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 22px;
   border: 0; border-radius: 999px; font: 650 16px/1.2 var(--ui); letter-spacing: .1px; color: #fff; text-align: center; cursor: pointer;
@@ -226,8 +226,8 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 }
 
 /* ---------- Résultats de vols ---------- */
-.route-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; color: var(--sub); font-size: 13px; }
-.route-line b { color: var(--ink); }
+.dz-route { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; color: var(--sub); font-size: 13px; }
+.dz-route b { color: var(--ink); }
 .days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 14px; scrollbar-width: none; }
 .days::-webkit-scrollbar { display: none; }
 .day {
@@ -239,7 +239,7 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .day span { display: block; font-size: 10.5px; color: var(--green); font-weight: 650; }
 .day.is-on { background: var(--blue); color: #fff; }
 .day.is-on small, .day.is-on span { color: rgba(255, 255, 255, .85); }
-/* Cartes de vol épurées, comme le modèle « Available Flights » */
+/* Cartes de vol du modèle « Available Flights » */
 .fl {
   position: relative; display: block; width: 100%; margin-bottom: 12px; padding: 16px 16px 14px; border: 0; border-radius: 20px; background: #fff;
   box-shadow: 0 1px 2px rgba(15, 31, 56, .04), 0 6px 18px rgba(15, 31, 56, .05); text-align: left; cursor: pointer;
@@ -334,7 +334,7 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--sub); line-height: 1.45; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); flex: 0 0 auto; }
 
-/* ---------- Plan de cabine (comme le modèle « Choose Seats ») ---------- */
+/* ---------- Plan de cabine (modèle « Choose Seats ») ---------- */
 .seat-head { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
 .seat-head::-webkit-scrollbar { display: none; }
 .pax-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 5px 14px 5px 5px; line-height: 1; border: 0; border-radius: 999px; background: #fff; font: 650 13px var(--ui); white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 31, 56, .06); }
@@ -343,7 +343,7 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .pax-chip.is-on i { background: rgba(255, 255, 255, .18); }
 .pax-chip em { font-style: normal; color: var(--red); font-weight: 800; }
 .pax-chip.is-on em { color: #ffb4b6; }
-/* Fuselage blanc en dôme, pare-brise bleu clair en arc (comme le modèle) */
+/* Fuselage blanc en dôme, pare-brise bleu clair en arc */
 .plane { position: relative; margin: 6px auto 0; max-width: 340px; padding: 104px 20px 36px; background: #fff; border: 1px solid #e4e8ee; border-bottom: 0; border-radius: 50% 50% 0 0 / 190px 190px 0 0; box-shadow: 0 10px 30px rgba(15, 31, 56, .05); }
 .windshield { position: absolute; left: 12%; top: 26px; width: 76%; height: auto; }
 .plane-info { text-align: center; margin: 0 0 12px; }
@@ -413,12 +413,12 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .busy-card small { display: block; margin-top: 4px; color: var(--sub); font-size: 12px; }
 .spin { width: 42px; height: 42px; margin: 0 auto; border-radius: 50%; border: 4px solid #d8e4f8; border-top-color: var(--blue); animation: dz-spin .8s linear infinite; }
 
-/* ---------- Billet (comme le modèle « boarding pass ») ---------- */
+/* ---------- Billet (modèle « boarding pass ») ---------- */
 .scr--sky { background: #6fa6e6 url('../assets/account-sky.webp') center top / cover no-repeat; }
 .scr--sky .ab { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .scr--sky .ab h1 { color: #fff; text-shadow: 0 1px 8px rgba(0, 20, 60, .35); }
 .scr--sky .text-btn { background: rgba(255, 255, 255, .92); border-radius: 999px; padding: 10px 18px; -webkit-backdrop-filter: none; backdrop-filter: none; }
-/* Billet (modèle « boarding pass ») : vraies encoches transparentes aux deux découpes (--c1, --c2) */
+/* Encoches transparentes aux deux découpes du billet (positions --c1 et --c2) */
 .tk-wrap { filter: drop-shadow(0 16px 30px rgba(0, 30, 80, .18)); animation: dz-rise .6s var(--ease) both; }
 .tk {
   --c1: -40px; --c2: -40px;
@@ -466,12 +466,12 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .trip-route { display: flex; align-items: center; gap: 12px; margin: 12px 0 6px; font: 800 24px var(--ui); letter-spacing: -.4px; }
 .trip-route .ic { width: 20px; height: 20px; transform: rotate(45deg); color: var(--blue); }
 .trip-meta { color: var(--sub); font-size: 12.5px; }
-.faq { margin: 0 0 10px; padding: 0; overflow: hidden; }
-.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .ic { transition: transform .3s var(--spring); color: var(--sub); }
-.faq[open] summary .ic { transform: rotate(180deg); }
-.faq p { margin: 0; padding: 0 16px 16px; color: var(--sub); font-size: 13.5px; line-height: 1.55; }
+.dz-faq { margin: 0 0 10px; padding: 0; overflow: hidden; }
+.dz-faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px; font-weight: 700; font-size: 14.5px; cursor: pointer; }
+.dz-faq summary::-webkit-details-marker { display: none; }
+.dz-faq summary .ic { transition: transform .3s var(--spring); color: var(--sub); }
+.dz-faq[open] summary .ic { transform: rotate(180deg); }
+.dz-faq p { margin: 0; padding: 0 16px 16px; color: var(--sub); font-size: 13.5px; line-height: 1.55; }
 .info-card { display: flex; gap: 12px; padding: 16px; margin-bottom: 14px; }
 .info-card .ic { width: 26px; height: 26px; color: var(--blue); flex: 0 0 auto; }
 .info-card b { display: block; margin-bottom: 4px; }
@@ -543,7 +543,7 @@ dialog.sheet::backdrop { background: rgba(10, 22, 44, .42); }
 .opt-list button.is-on .ic { opacity: 1; }
 .sheet .lg-btn { margin-top: 16px; }
 
-/* ---------- Premier lancement (comme le modèle « Booking stress? ») ---------- */
+/* ---------- Premier lancement (modèle « Booking stress? ») ---------- */
 .onb {
   position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; overflow: hidden; color: #fff;
   background: radial-gradient(120% 70% at 50% 18%, #3d8cff 0%, #1560e6 45%, #0b47bf 100%);
@@ -568,7 +568,7 @@ dialog.sheet::backdrop { background: rgba(10, 22, 44, .42); }
 .onb h1 { margin: 0; font: 800 34px/1.12 var(--ui); letter-spacing: -1px; }
 .onb p { margin: 12px auto 26px; max-width: 320px; color: rgba(255, 255, 255, .82); font-size: 14px; line-height: 1.55; }
 
-/* ---------- Toast ---------- */
+/* ---------- Messages ---------- */
 .dz-msg { position: fixed; left: 16px; bottom: auto; right: 16px; top: calc(66px + env(safe-area-inset-top)); z-index: 95; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 18px; border-radius: 16px; background: rgba(15, 31, 56, .94); color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.35; text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .22); pointer-events: none; animation: dz-toast .32s var(--ease) both; }
 @keyframes dz-toast { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
 
@@ -590,7 +590,7 @@ dialog.sheet::backdrop { background: rgba(10, 22, 44, .42); }
 /* ---------- Profil ---------- */
 .pf-av { display: grid; place-items: center; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(180deg, #3a8dff, #1667f0); color: #fff; font: 800 18px/1 var(--ui); letter-spacing: .5px; }
 .pf-av .ic { width: 24px; height: 24px; }
-/* Carte du titulaire : carte bleue façon carte d'embarquement */
+/* Carte bleue du titulaire du compte */
 .pf-card { position: relative; overflow: hidden; padding: 18px 18px 16px; margin-bottom: 22px; border-radius: 26px; color: #fff;
   background: radial-gradient(120% 90% at 100% 0%, #4d9bff 0%, rgba(77, 155, 255, 0) 55%), linear-gradient(150deg, #1d6ff2 0%, #0b47bf 100%);
   box-shadow: 0 18px 36px rgba(11, 71, 191, .32), inset 0 1px 0 rgba(255, 255, 255, .25); animation: dz-rise .5s var(--ease) both; }
@@ -655,7 +655,7 @@ dialog.sheet::backdrop { background: rgba(10, 22, 44, .42); }
 .quick-chip { gap: 7px; padding: 0 12px 0 4px; min-height: 34px; background: var(--soft); box-shadow: none; }
 .quick-chip i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: hsl(var(--h) 70% 90%); color: hsl(var(--h) 55% 33%); font: 800 10px/1 var(--ui); font-style: normal; }
 
-/* ---------- Robustesse des textes : jamais collés, jamais hors de la carte ---------- */
+/* ---------- Textes longs : ils passent à la ligne au lieu de sortir de la carte ---------- */
 .al > span:last-child small { display: block; margin-top: 2px; color: var(--sub); font-size: 11.5px; font-weight: 500; line-height: 1.25; }
 .al > span:last-child { min-width: 0; line-height: 1.25; }
 .tk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -667,8 +667,23 @@ dialog.sheet::backdrop { background: rgba(10, 22, 44, .42); }
 .card, .fl, .ht, .tk { overflow-wrap: anywhere; }
 .pf-card-grid .pf-wide { grid-column: 1 / -1; }
 .pf-card-grid .pf-wide b { white-space: normal; overflow-wrap: anywhere; }
-/* champs côte à côte : toujours alignés en bas, libellés sur une ligne */
+/* Champs côte à côte alignés par le bas, libellés sur une seule ligne */
 .fld-row { align-items: end; }
 .fld-row .fld > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quick-chip.is-on { background: var(--ink); color: #fff; }
 .quick-chip.is-on i { background: rgba(255, 255, 255, .2); color: #fff; }
+
+/* ---------- Bloc « Prêt à changer d'horizon » ---------- */
+/* La traînée de l'avion passe par un filtre SVG (bruit, déformation, flou) que le téléphone calcule sans la puce
+   graphique. Avec les nuages qui glissaient dedans en boucle, il fallait le refaire à chaque image. La traînée
+   reste identique mais immobile : le filtre n'est calculé qu'une fois et l'avion se déplace sur sa propre couche. */
+.takeoff .takeoff-vapor-flow { animation: none; will-change: auto; }
+.takeoff-scene { contain: layout paint; }
+/* Accueil ou écran recouvert par un autre : ses animations s'arrêtent */
+html.dz-lock .home *, .scr.is-under * { animation-play-state: paused !important; }
+/* Type de passager, déduit de la date de naissance */
+.pax-h { display: flex; align-items: center; gap: 8px; }
+.pax-type { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border-radius: 999px; background: #e6efff; color: var(--blue); font-size: 11px; font-weight: 700; line-height: 1; transition: background .25s, color .25s; }
+.pax-type[data-type="CHILD"] { background: #e3f6ee; color: var(--green); }
+.pax-type[data-type="HELD_INFANT"] { background: #fff1e4; color: #c2610c; }
+.fld-msg { margin: 6px 4px 0; color: var(--red); font-size: 12px; font-weight: 600; line-height: 1.35; }

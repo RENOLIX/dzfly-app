@@ -40,7 +40,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-beha
   view-transition-name: dz-tabbar;
   /* Barre blanche unie */
   background: #fff;
-  /* Contour gris net (comme le modèle) : c'est lui que le verre courbe et disperse en arc-en-ciel */
+  /* Contour gris net : c'est lui que le verre courbe et décompose en arc-en-ciel */
   border: 1.5px solid #a9b2c0;
   box-shadow:
     0 8px 26px rgba(6, 25, 64, .14),
@@ -48,7 +48,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-beha
   transition: transform .45s cubic-bezier(.2, .9, .25, 1.2);
 }
 
-/* Pendant une réservation (écrans avec bouton en bas), la barre glisse hors de l'écran, comme sur le modèle */
+/* Pendant une réservation (écrans avec un bouton en bas), la barre glisse hors de l'écran */
 .dz-tabbar.dz-tabbar--hidden { transform: translateX(-50%) translateY(calc(100% + 40px)); pointer-events: none; }
 
 /* ---------- Sélection : pilule plate au repos, verre liquide au toucher ---------- */
@@ -63,7 +63,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-beha
   will-change: transform;
   contain: layout style;
 }
-/* Pilule : visible au repos ET sous le verre (le verre la réfracte, comme sur le modèle) */
+/* Pilule : visible au repos et sous le verre, qui la réfracte */
 .dz-pill {
   position: absolute;
   inset: 0;
@@ -84,7 +84,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-beha
   transform-origin: 50% 50%;
   will-change: transform, opacity;
 }
-/* Intérieur : même teinte que la pilule (comme sur le modèle), estompée vers le bord.
+/* Intérieur : même teinte que la pilule, estompée vers le bord.
    Le bord (≈ 7 px) reste en verre clair : il montre la vraie page derrière, courbée par la lentille. */
 .dz-glass-tint {
   position: absolute;

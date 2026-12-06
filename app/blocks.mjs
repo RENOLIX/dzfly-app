@@ -1,6 +1,6 @@
-/* Animations des deux blocs gardés du site (hublots + avion « Prêt à changer d'horizon »),
-   reprises de motion.mjs du site SANS la librairie de défilement doux (Lenis), qui tournait en boucle
-   à chaque image et ralentissait l'application. Ici : rien ne tourne quand on ne défile pas. */
+/* Animations des deux blocs repris du site : les hublots et l'avion de « Prêt à changer d'horizon ».
+   Elles viennent de motion.mjs, sans Lenis : cette librairie de défilement tournait à chaque image
+   et ralentissait l'application. Ici, rien ne tourne quand on ne défile pas. */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
@@ -21,10 +21,14 @@ document.addEventListener('click', (e) => {
   scrollToElement(target);
 });
 
-/* Volets des hublots : liés au défilement, réversibles */
+/* Volets des hublots : liés au défilement, réversibles.
+   On écrit directement le transform du volet. Passer par la variable --window-open forçait le
+   navigateur à recalculer le style de tout le hublot à chaque image. */
 const grid = document.querySelector('.destination-grid');
 if (grid) {
-  const wins = [...grid.querySelectorAll('.destination-window')].map((el) => ({ el, p: null }));
+  const wins = [...grid.querySelectorAll('.destination-window')].map((el) => ({ el, shade: el.querySelector('.window-shade'), p: null }));
+  const place = (w) => { if (w.shade) w.shade.style.transform = `translate3d(0, ${(-103 * w.p).toFixed(2)}%, 0)`; };
+  const layer = (on) => wins.forEach((w) => { if (w.shade) w.shade.style.willChange = on ? 'transform' : ''; });
   let frame = 0; let last = 0;
   const draw = (time) => {
     frame = 0;
@@ -37,21 +41,23 @@ if (grid) {
       const t = targets[i];
       w.p = w.p === null || reduced.matches ? t : w.p + (t - w.p) * k;
       if (Math.abs(t - w.p) < 0.0005) w.p = t; else moving = true;
-      w.el.style.setProperty('--window-open', w.p.toFixed(4));
+      place(w);
     });
-    if (moving) frame = requestAnimationFrame(draw); else last = 0;
+    if (moving) frame = requestAnimationFrame(draw); else { last = 0; layer(false); }
   };
-  const ask = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  const ask = () => { if (!frame) { layer(true); frame = requestAnimationFrame(draw); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask, { passive: true });
   ask();
 }
 
-/* L'avion traverse le bloc de droite à gauche quand il entre à l'écran */
+/* L'avion traverse le bloc de droite à gauche quand il entre à l'écran.
+   Comme pour les hublots, on écrit le transform directement (même formule que takeoff.css). */
 const takeoff = document.querySelector('.takeoff');
 if (takeoff) {
   const scene = takeoff.querySelector('.takeoff-scene');
   const flight = takeoff.querySelector('.takeoff-flight');
+  const narrow = matchMedia('(max-width: 850px)');
   let frame = 0; let p = null; let last = 0; let visible = false;
   const draw = (time) => {
     frame = 0;
@@ -62,7 +68,8 @@ if (takeoff) {
     p = p === null || reduced.matches ? t : p + (t - p) * (1 - Math.exp(-dt / 85));
     const moving = Math.abs(t - p) > 0.0005;
     if (!moving) p = t;
-    flight.style.setProperty('--takeoff-x', `${((1 - p) * Math.max(320, r.width * 0.56)).toFixed(1)}px`);
+    const x = (1 - p) * Math.max(320, r.width * 0.56) - (narrow.matches ? 0 : 24);
+    flight.style.transform = `translate3d(${x.toFixed(1)}px, -50%, 0)`;
     if (moving) frame = requestAnimationFrame(draw); else last = 0;
   };
   const ask = () => { if (visible && !frame) frame = requestAnimationFrame(draw); };
