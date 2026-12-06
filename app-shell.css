@@ -1,0 +1,233 @@
+/* Couche « application » DZ FLY : injectée uniquement dans les apps Android / iPhone. */
+
+/* ---------- Ce qui disparaît dans l'app ---------- */
+footer,
+.help-fab,
+#menu-trigger,
+.header .my-trips,
+.desktop-nav,
+.search-area .service-tabs,
+.menu-drawer { display: none !important; }
+
+html { -webkit-tap-highlight-color: transparent; }
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-behavior-y: none; }
+.search-area { padding-top: 4px; }
+
+/* Bouton Compte dans l'en-tête */
+.dz-account { color: #fff; text-decoration: none; }
+.dz-account svg { width: 19px; height: 19px; }
+
+/* ---------- Barre d'onglets en verre liquide ---------- */
+.dz-tabbar {
+  --dz-ink: #0d1b33;
+  --dz-tint: #0a5ad8;
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  /* Plus longue (presque bord à bord) et plus fine */
+  width: min(640px, calc(100% - 22px));
+  height: 58px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  padding: 4px;
+  border-radius: 999px;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  view-transition-name: dz-tabbar;
+  /* Barre blanche unie */
+  background: #fff;
+  /* Contour gris net (comme le modèle) : c'est lui que le verre courbe et disperse en arc-en-ciel */
+  border: 1.5px solid #a9b2c0;
+  box-shadow:
+    0 8px 26px rgba(6, 25, 64, .14),
+    0 2px 6px rgba(6, 25, 64, .07);
+  transition: transform .45s cubic-bezier(.2, .9, .25, 1.2);
+}
+
+/* Pendant une réservation (écrans avec bouton en bas), la barre glisse hors de l'écran, comme sur le modèle */
+.dz-tabbar.dz-tabbar--hidden { transform: translateX(-50%) translateY(calc(100% + 40px)); pointer-events: none; }
+
+/* ---------- Sélection : pilule plate au repos, verre liquide au toucher ---------- */
+.dz-lens-pos {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 80px;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  contain: layout style;
+}
+/* Pilule : visible au repos ET sous le verre (le verre la réfracte, comme sur le modèle) */
+.dz-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #e7ebf1;
+  box-shadow: inset 0 0 0 1px rgba(13, 27, 51, .06);
+  will-change: transform;
+}
+/* Verre liquide transparent, un peu plus grand que la pilule : déborde de la barre de ~9 px en haut
+   et en bas. Taille fixe (carte de réfraction calculée une fois) ; seuls scale et opacity bougent. */
+.dz-glass {
+  position: absolute;
+  /* même taille de verre qu'avant (onglet + 28 px), centré sur l'onglet */
+  inset: -13px -16px;
+  border-radius: 999px;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+/* Intérieur : même teinte que la pilule (comme sur le modèle), estompée vers le bord.
+   Le bord (≈ 7 px) reste en verre clair : il montre la vraie page derrière, courbée par la lentille. */
+.dz-glass-tint {
+  position: absolute;
+  inset: 7px 9px;
+  border-radius: inherit;
+  background: radial-gradient(120% 140% at 50% 30%, rgba(247, 249, 252, .9), rgba(238, 242, 247, .9));
+  box-shadow: 0 0 5px 2px rgba(242, 245, 249, .8);
+  pointer-events: none;
+}
+/* Liseré fin du verre : reflet clair en haut à gauche et en bas, contour net */
+.dz-glass-spec {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 .75px rgba(70, 84, 110, .30),
+    inset 1.5px 1.5px .5px rgba(255, 255, 255, .95),
+    inset -1px -1.5px .5px rgba(255, 255, 255, .55);
+}
+.dz-glass.glass-surface--svg,
+.dz-glass.glass-surface--fallback {
+  background: transparent;
+  box-shadow: 0 6px 18px rgba(17, 30, 60, .16), 0 1px 3px rgba(17, 30, 60, .10);
+}
+.dz-glass .glass-surface__sheen, .dz-glass .glass-surface__rim { display: none; }
+/* L'icône active grossit légèrement sous la loupe du verre */
+.dz-tabbar.is-liquid .dz-tab[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); }
+.dz-tabbar.is-liquid .dz-tab[aria-selected="true"] span { transform: scale(1.04); }
+.dz-tab span { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* GlassSurface (NStore, src/GlassSurface.css), couleurs du mode clair */
+.glass-surface { position: absolute; overflow: hidden; }
+.glass-surface__filter {
+  width: 100%; height: 100%; pointer-events: none;
+  position: absolute; inset: 0; opacity: 0; z-index: -1;
+}
+.glass-surface--svg {
+  background: hsl(0 0% 100% / var(--glass-frost, 0));
+  -webkit-backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1));
+  backdrop-filter: var(--filter-id) saturate(var(--glass-saturation, 1));
+  box-shadow:
+    0 0 2px 1px rgba(0, 0, 0, .15) inset,
+    0 0 10px 4px rgba(0, 0, 0, .10) inset,
+    0px 4px 16px rgba(17, 17, 26, .05),
+    0px 8px 24px rgba(17, 17, 26, .05),
+    0px 16px 56px rgba(17, 17, 26, .05),
+    0px 4px 16px rgba(17, 17, 26, .05) inset,
+    0px 8px 24px rgba(17, 17, 26, .05) inset,
+    0px 16px 56px rgba(17, 17, 26, .05) inset;
+}
+.glass-surface--fallback {
+  background: hsl(0 0% 100% / calc(.12 + var(--glass-frost, 0) * .5));
+  -webkit-backdrop-filter: blur(12px) saturate(calc(var(--glass-saturation, 1) * 1.4)) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(calc(var(--glass-saturation, 1) * 1.4)) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 0 hsl(0 0% 100% / .85),
+    inset 0 -1px 0 0 hsl(0 0% 100% / .35),
+    0 0 2px 1px rgba(0, 0, 0, .12) inset,
+    0 0 12px 3px rgba(255, 255, 255, .28) inset,
+    0px 4px 16px rgba(17, 17, 26, .06),
+    0px 8px 24px rgba(17, 17, 26, .06),
+    0px 16px 56px rgba(17, 17, 26, .06);
+}
+.glass-surface__sheen, .glass-surface__rim {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+}
+.glass-surface__sheen {
+  background: linear-gradient(135deg, hsl(0 0% 100% / .42) 0%, transparent 42%, transparent 64%, hsl(0 0% 100% / .18) 100%);
+}
+.glass-surface__rim {
+  padding: 3px;
+  background: linear-gradient(150deg, hsl(0 0% 100% / .7), hsl(0 0% 100% / .1) 45%, hsl(0 0% 100% / .08) 60%, hsl(0 0% 100% / .42));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.dz-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--dz-ink);
+  font: 600 11px/1.1 var(--font, system-ui, sans-serif);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s, transform .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.dz-tab svg { width: 22px; height: 22px; stroke-width: 2.1; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.dz-tab span { overflow: visible; max-width: none; }
+.dz-tab[aria-selected="true"] { color: var(--dz-tint); font-weight: 700; }
+.dz-tab[aria-selected="true"] svg { transform: translateY(-1px) scale(1.08); }
+.dz-tab:active svg { transform: scale(.88); }
+.dz-badge {
+  position: absolute;
+  top: 3px;
+  inset-inline-start: calc(50% + 5px);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #e5363d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9);
+}
+.dz-badge[hidden] { display: none; }
+
+
+/* ---------- Transitions entre les pages ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: dz-page-out .32s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { animation: dz-page-in .42s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(dz-tabbar) { animation-duration: .45s; }
+@keyframes dz-page-out { to { opacity: 0; transform: scale(.97); filter: blur(4px); } }
+@keyframes dz-page-in { from { opacity: 0; transform: translateY(18px) scale(1.01); filter: blur(6px); } }
+
+/* Navigateurs sans transitions entre pages : fondu géré en JavaScript */
+html.dz-fade body > *:not(.dz-tabbar) { animation: dz-page-in .42s cubic-bezier(.2, .8, .2, 1) both; }
+html.dz-leaving body > *:not(.dz-tabbar) { animation: dz-page-out .26s cubic-bezier(.4, 0, .2, 1) both; }
+
+/* Changement Vols / Hébergement */
+.dz-switching .search-card { animation: dz-card-swap .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes dz-card-swap {
+  0% { transform: scale(.985); filter: blur(3px); opacity: .6; }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html.dz-fade body > *, html.dz-leaving body > *, .dz-switching .search-card { animation: none !important; }
+  .dz-tabbar, .dz-tab, .dz-tab svg { transition: none; }
+}

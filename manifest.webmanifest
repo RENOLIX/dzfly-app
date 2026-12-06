@@ -1,0 +1,16 @@
+{
+  "name": "DZ FLY",
+  "short_name": "DZ FLY",
+  "description": "Vols et hébergements depuis l’Algérie.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eceff4",
+  "theme_color": "#eceff4",
+  "icons": [
+    { "src": "app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
