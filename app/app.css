@@ -1065,3 +1065,51 @@ dialog.sheet.sheet--filters {
 }
 .svc.is-stuck::before { opacity: 1; }
 .svc.is-stuck::after { background: rgba(15, 31, 56, .07); }
+/* en-tête collant : bande plus haute, sélecteur centré dedans (14 px au-dessus et en dessous) */
+.svc { top: calc(env(safe-area-inset-top, 0px) + 14px); }
+.svc::before { top: calc(-14px - env(safe-area-inset-top, 0px)); bottom: -14px; }
+
+/* ---------- Profil : liste de souhaits, service client, déconnexion ---------- */
+.pf-links a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; border-bottom: 1px solid var(--line); color: var(--ink); font: 650 15px/1.2 var(--ui); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pf-links a:last-child, .pf-links button:last-child { border-bottom: 0; }
+.pf-links a span, .pf-links button span { flex: 1; min-width: 0; }
+.pf-links a .ic:first-child { color: var(--blue); }
+.pf-links a .ic:last-child { color: var(--faint); width: 18px; height: 18px; }
+.pf-links small { display: block; margin-top: 3px; color: var(--sub); font-size: 12.5px; font-weight: 500; }
+.pf-links a:active, .pf-links button:active { opacity: .6; }
+.pf-n { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--soft); color: var(--ink); font: 700 12px/18px var(--ui); font-style: normal; text-align: center; }
+.pf-title { margin: 22px 4px 10px; font: 750 17px/1.2 var(--ui); }
+.pf-logout {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; margin: 18px 0 6px;
+  border: 0; border-radius: 18px; background: rgba(255, 255, 255, .75); color: #d1293d; font: 700 15px var(--ui); cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 4px 14px rgba(15, 31, 56, .06);
+  transition: transform .15s ease-out; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.pf-logout .ic { width: 19px; height: 19px; }
+.pf-logout:active { transform: scale(.97); }
+
+.wl { position: relative; padding: 0; margin-bottom: 12px; animation: dz-rise .4s cubic-bezier(.22, 1, .36, 1) both; }
+.wl-main { display: block; width: 100%; padding: 16px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.wl-top .al > span { display: flex; flex-direction: column; font-weight: 700; font-size: 14.5px; padding-right: 44px; }
+.wl-top small { color: var(--sub); font-size: 12px; font-weight: 550; margin-top: 2px; }
+.wl-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 14px 0 12px; }
+.wl-route b { display: block; font: 800 19px var(--ui); letter-spacing: -.3px; }
+.wl-route small { display: block; margin-top: 2px; color: var(--ink); font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-r { text-align: right; }
+.wl-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--sub); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.wl-mid i { width: 58px; height: 2px; border-radius: 2px; background: #cfd8e6; }
+.wl-foot { display: flex; align-items: baseline; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); color: var(--sub); font-size: 12px; font-weight: 600; }
+.wl-foot b { color: var(--ink); font: 800 18px var(--ui); }
+.wl-del { position: absolute; top: 12px; right: 12px; }
+@keyframes dz-rise { from { opacity: 0; transform: translateY(10px); } }
+
+.lo { display: flex; flex-direction: column; align-items: center; padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.lo-ic { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 12px; border-radius: 18px; background: #fdecee; color: #d1293d; }
+.lo-ic .ic { width: 26px; height: 26px; }
+.lo h3 { margin: 0 0 6px; font: 800 20px var(--ui); }
+.lo p { margin: 0 0 20px; color: var(--sub); font-size: 14px; line-height: 1.45; max-width: 300px; }
+.lo-yes { width: 100%; background: #d1293d; color: #fff; }
+.lo-no { width: 100%; height: 50px; margin-top: 6px; border: 0; background: none; color: var(--ink); font: 650 15px var(--ui); cursor: pointer; }
+/* code IATA plus petit que le nom de la ville, partout */
+.code-l, .fl-code { font-size: .8em; font-weight: 500; letter-spacing: .2px; }

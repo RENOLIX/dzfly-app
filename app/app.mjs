@@ -80,6 +80,9 @@ const P = {
   refund: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
   route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"/>',
   calendarDay: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  logout: '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   briefcase: '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
   suitcase: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
@@ -767,6 +770,13 @@ function filterSheet({ search, pool: pool0, filters, focus, onApply }) {
 const signedIn = () => Boolean(load('dzfly-account', null));
 const favKey = (v) => `${v.legs[0].flight}|${v.legs[0].dep}|${v.legs[1]?.flight || ''}`;
 const loadFavs = () => new Set(load('dzfly-app-favs', []) || []);
+const loadWish = () => load('dzfly-app-wish', {}) || {};
+function setWish(k, v, s, on) {
+  const w = loadWish();
+  if (on) w[k] = { k, at: Date.now(), search: { ...s }, carrier: v.carrier, from: v.from, to: v.to, dep: v.dep, arr: v.arr, minutes: v.minutes, stops: v.legs[0].stops, back: v.legs[1]?.dep || '', total: v.total };
+  else delete w[k];
+  save('dzfly-app-wish', w);
+}
 function topIsland() {
   let isl = $('#dz-island');
   if (!isl) {
@@ -890,6 +900,7 @@ SCREENS.results = {
         const k = favKey(v);
         favs.has(k) ? favs.delete(k) : favs.add(k);
         save('dzfly-app-favs', [...favs]);
+        setWish(k, v, s, favs.has(k));
         fv.classList.toggle('is-on', favs.has(k)); fv.setAttribute('aria-pressed', String(favs.has(k)));
         return;
       }
@@ -1660,9 +1671,16 @@ SCREENS.profile = {
       <div class="pf-sec"><h2>${ic('family')}Membres du foyer <span class="pill" data-count></span></h2><button class="pf-add" type="button" data-add>${ic('plus')}<span>Ajouter</span></button></div>
       <div class="pf-members"></div>
       <div class="card pf-links">
+        <button type="button" data-wish>${ic('heart')}<span>Liste de souhaits</span><em class="pf-n" data-wish-n hidden></em>${ic('right')}</button>
         <button type="button" data-go="trips">${ic('ticket')}<span>Mes voyages</span>${ic('right')}</button>
         <button type="button" data-go="help">${ic('help')}<span>Aide</span>${ic('right')}</button>
       </div>
+      <h2 class="pf-title">Service client</h2>
+      <div class="card pf-links">
+        <a href="tel:0554924114">${ic('phone')}<span>Nous appeler<small>0554 92 41 14</small></span>${ic('right')}</a>
+        <button type="button" data-go="help">${ic('chat')}<span>Nous contacter<small>Questions, réservations, réclamations</small></span>${ic('right')}</button>
+      </div>
+      <button class="pf-logout" type="button" data-logout>${ic('logout')}<span>Se déconnecter</span></button>
       <p class="signature" dir="ltr">© DZ FLY · Developed by <strong>SITEMAGIQUE</strong></p></div></section>`);
     const drawMe = (fresh = false) => {
       const box = $('.pf-me', el);
@@ -1695,6 +1713,9 @@ SCREENS.profile = {
         : `<div class="pf-none">${ic('family')}<b>Aucun membre pour l’instant</b><small>Ajoutez votre famille ou vos proches : vous les choisirez en un geste au moment de réserver.</small></div>`;
     };
     drawMe(); drawMembers();
+    const drawWishN = () => { const n = Object.keys(loadWish()).length; const b = $('[data-wish-n]', el); b.textContent = n; b.hidden = !n; };
+    drawWishN();
+    el._refresh = drawWishN;
     const saveMembers = () => save('dzfly-app-members', members);
     el.addEventListener('click', (e) => {
       if (e.target.closest('[data-edit-me]')) {
@@ -1720,6 +1741,8 @@ SCREENS.profile = {
           } });
         return;
       }
+      if (e.target.closest('[data-wish]')) { push('wishlist'); return; }
+      if (e.target.closest('[data-logout]')) { logoutSheet(); return; }
       const go = e.target.closest('[data-go]');
       if (go) tab(go.dataset.go);
     });
@@ -1732,6 +1755,60 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   if (stack[stack.length - 1]?.name !== 'profile') push('profile');
 });
+
+/* ---------- Liste de souhaits ---------- */
+SCREENS.wishlist = {
+  render() {
+    const el = node(`<section aria-label="Liste de souhaits">${appBar('Liste de souhaits')}<div class="scr-body"><div class="wish"></div></div></section>`);
+    const draw = () => {
+      const items = Object.values(loadWish()).sort((a, b) => b.at - a.at);
+      $('.wish', el).innerHTML = items.length ? items.map((w, i) => `<div class="card wl" style="animation-delay:${i * 40}ms">
+          <button class="wl-main" type="button" data-open="${esc(w.k)}">
+            <span class="wl-top"><span class="al">${badge(w.carrier)}<span>${esc(w.carrier.name)}<small>${dWeek(w.dep)}${w.back ? ` · retour ${dShort(w.back)}` : ''}</small></span></span></span>
+            <span class="wl-route"><span><b>${hm(w.dep)}</b><small>${placeH(w.from)}</small></span>
+              <span class="wl-mid">${dur(w.minutes)}<i></i>${w.stops ? plural(w.stops, 'escale', 'escales') : 'Direct'}</span>
+              <span class="wl-r"><b>${hm(w.arr)}</b><small>${placeH(w.to)}</small></span></span>
+            <span class="wl-foot"><span>Prix au moment de l’ajout</span><b>${money(w.total)}</b></span>
+          </button>
+          <button class="fl-fav is-on wl-del" type="button" data-del="${esc(w.k)}" aria-label="Retirer de la liste">${ic('heart')}</button>
+        </div>`).join('')
+        : `<div class="card empty">${ic('heart')}<h3>Votre liste est vide</h3><p>Touchez le cœur d’un vol pour le retrouver ici et suivre son prix.</p><button class="lg-btn lg-btn--blue" type="button" data-search>${ic('search')}<span>Chercher un vol</span></button></div>`;
+    };
+    draw();
+    el.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del]');
+      if (del) {
+        const k = del.dataset.del;
+        const favs = loadFavs(); favs.delete(k); save('dzfly-app-favs', [...favs]);
+        const w = loadWish(); delete w[k]; save('dzfly-app-wish', w);
+        const card = del.closest('.wl');
+        if (card?.animate && !reduceMotion.matches) card.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-24px)' }], { duration: 220, easing: 'ease-out' }).onfinish = draw;
+        else draw();
+        return;
+      }
+      const open = e.target.closest('[data-open]');
+      if (open) { const w = loadWish()[open.dataset.open]; if (w) push('results', { search: { ...w.search } }); return; }
+      if (e.target.closest('[data-search]')) tab('explore');
+    });
+    return el;
+  }
+};
+function logoutSheet() {
+  openSheet(`<div class="sh-body lo">
+      <span class="lo-ic">${ic('logout')}</span>
+      <h3 id="dz-sheet-title">Se déconnecter ?</h3>
+      <p>Vos réservations et votre liste de souhaits restent enregistrées sur ce téléphone.</p>
+      <button class="lg-btn lo-yes" type="button" data-yes><span>Se déconnecter</span></button>
+      <button class="lo-no" type="button" data-close>Annuler</button>
+    </div>`, (w) => {
+    w.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-yes]')) return;
+      try { localStorage.removeItem('dzfly-account'); } catch (err) {}
+      closeSheet();
+      location.href = 'connexion.html';
+    });
+  });
+}
 
 /* ---------- Hôtels ---------- */
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
