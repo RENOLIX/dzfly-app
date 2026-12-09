@@ -109,6 +109,10 @@ let F = null; // réservation de vol en cours
 let H = null; // réservation d'hôtel en cours
 const persist = () => { save('dzfly-app-search', S.search); save('dzfly-app-stay', S.stay); };
 const paxCount = (s) => s.adults + s.children + s.infants;
+/* « Alger (ALG) » partout : la ville en entier, le code IATA entre parenthèses en noir plus clair */
+const apCity = (code) => api.airport(code)?.city || code;
+const placeH = (code) => `${esc(apCity(code))} <span class="code-l">(${code})</span>`;
+const placeT = (code) => `${apCity(code)} (${code})`;
 const paxShort = (s) => `${plural(paxCount(s), 'passager', 'passagers')} · ${CABIN[s.cabin]}`;
 
 /* ---------- Petits composants ---------- */
@@ -234,7 +238,7 @@ function chrome() {
   const top = stack[stack.length - 1];
   const first = document.documentElement.classList.contains('dz-first');
   window.DZTabbar?.hide(first || Boolean(top && !top.def.tab));
-  window.DZTabbar?.select(top?.def.tab || S.mode);
+  window.DZTabbar?.select(top?.def.tab || 'explore');
   // l'accueil ne défile plus derrière un écran ouvert, et ses animations se mettent en pause.
   // Il reste affiché dessous : le masquer obligeait à tout redessiner au retour, d'où un accroc.
   document.documentElement.classList.toggle('dz-lock', Boolean(top));
@@ -244,7 +248,8 @@ document.addEventListener('click', (e) => { if (e.target.closest('.scr [data-bac
 /* Onglets de la barre du bas */
 function tab(name) {
   const top = stack[stack.length - 1];
-  if ((name === 'trips' || name === 'help') && top?.name === name) return;
+  if ((name === 'trips' || name === 'help' || name === 'profile') && top?.name === name) return;
+  if (name === 'explore') { toHome(); return; }
   if (name === 'flights' || name === 'stays') {
     const changed = S.mode !== name;
     S.mode = name; // la bulle de la barre va directement au bon onglet
@@ -256,6 +261,21 @@ window.DZApp = { tab };
 /* ---------- Accueil ---------- */
 const home = $('#dz-home');
 const zone = $('#search');
+/* Le sélecteur Vols / Hébergement reste en haut quand on fait défiler l'accueil ;
+   son fond en verre mat n'apparaît qu'une fois collé, pour rester lisible au-dessus du contenu. */
+{
+  const bar = $('.svc');
+  if (bar) {
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const stuck = bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 0.5 && scrollY > 4;
+      if (bar.classList.contains('is-stuck') !== stuck) bar.classList.toggle('is-stuck', stuck);
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    check();
+  }
+}
 function setMode(mode, force = false) {
   const changed = force || S.mode !== mode;
   S.mode = mode;
@@ -363,7 +383,7 @@ async function renderOffers() {
       if (!v) return '';
       return `<button class="dz-offer" type="button" data-offer="${code}"><img src="${img}" alt="" loading="lazy" decoding="async">
         <span class="offer-top"><span class="glass-pill">${ic('plane')}${esc(v.carrier.name)}</span><span class="glass-pill">${money(v.total)}</span></span>
-        <span class="offer-bottom glass-dark"><span><b>${hm(v.dep)}</b><small>${v.from} · ${dShort(v.dep)}</small></span><span class="ob-mid">${ic('plane')}${dur(v.minutes)}</span><span class="ob-r"><b>${hm(v.arr)}</b><small>${v.to} · ${dShort(v.arr)}</small></span></span></button>`;
+        <span class="offer-bottom glass-dark"><span><b>${hm(v.dep)}</b><small>${placeH(v.from)} · ${dShort(v.dep)}</small></span><span class="ob-mid">${ic('plane')}${dur(v.minutes)}</span><span class="ob-r"><b>${hm(v.arr)}</b><small>${placeH(v.to)} · ${dShort(v.arr)}</small></span></span></button>`;
     }).join(''));
   } else {
     $('#offers-title').textContent = 'Séjours à la une';
@@ -791,7 +811,7 @@ function legLine(l, label = '') {
 }
 function flightCard(v, best, i, fav, s) {
   const [L, B] = v.legs;
-  const label = `${esc(v.carrier.name)}, ${hm(L.dep)} ${L.from} vers ${hm(L.arr)} ${L.to}, ${dur(L.minutes)}, ${L.stops ? `${plural(L.stops, 'escale', 'escales')} à ${L.layovers.map((s) => cityOf(s.code)).join(', ')}` : 'direct'}, ${money(v.total)}`;
+  const label = `${esc(v.carrier.name)}, ${hm(L.dep)} ${esc(placeT(L.from))} vers ${hm(L.arr)} ${esc(placeT(L.to))}, ${dur(L.minutes)}, ${L.stops ? `${plural(L.stops, 'escale', 'escales')} à ${L.layovers.map((s) => cityOf(s.code)).join(', ')}` : 'direct'}, ${money(v.total)}`;
   const lays = v.legs.flatMap((l, k) => l.layovers.map((s) => ({ ...s, back: k === 1 })));
   const few = v.seatsLeft <= 4;
   return `<div class="fl ${best ? 'fl--best' : ''}" role="button" tabindex="0" data-id="${v.id}" aria-label="${label}" style="animation-delay:${Math.min(i, 8) * 45}ms">
@@ -949,14 +969,14 @@ function fareCard(fa, on, legMinutes) {
     <span class="fc-sec">Inclus</span>
     <ul class="fc-list">${fa.incl.map((x) => li(x, 'fc-in')).join('')}</ul>
     ${fa.extra.length ? `<span class="fc-sec fc-sec--extra">Avec supplément</span><ul class="fc-list">${fa.extra.map((x) => li(x, 'fc-ex')).join('')}</ul>` : ''}
-    <span class="fc-price"><b>${nf.format(fa.total)}</b> DZD</span>
+    <span class="fc-price"><small>Prix total</small><span><b>${nf.format(fa.total)}</b> DZD</span></span>
   </button>`;
 }
 function timeCard(v, extra = '') {
   return `<div class="time-card glass-card ${extra}">
-    <div><b>${hm(v.dep)}</b><small>${v.from} · ${dShort(v.dep)}</small></div>
+    <div><b>${hm(v.dep)}</b><small>${placeH(v.from)} · ${dShort(v.dep)}</small></div>
     <div class="tc-mid">${ic('takeoff')}${dur(v.minutes)}</div>
-    <div class="tc-r"><b>${hm(v.arr)}</b><small>${v.to} · ${dShort(v.arr)}</small></div>
+    <div class="tc-r"><b>${hm(v.arr)}</b><small>${placeH(v.to)} · ${dShort(v.arr)}</small></div>
   </div>`;
 }
 function itinBlock(label, it) {
@@ -968,15 +988,15 @@ function itinBlock(label, it) {
     const c = api.carrierInfo(sg.carrierCode);
     html += `<div class="seg">
       <div class="seg-time"><b>${hm(sg.departure.at)}</b><small>${dShort(sg.departure.at)}</small></div><div class="seg-line"><i></i><em></em></div>
-      <div class="seg-place"><b>${esc(A?.city)} · ${sg.departure.iataCode}</b><small>${esc(A?.name)} · Terminal ${sg.departure.terminal}</small></div>
+      <div class="seg-place"><b>${placeH(sg.departure.iataCode)}</b><small>${esc(A?.name)} · Terminal ${sg.departure.terminal}</small></div>
       <div></div><div class="seg-line"><em></em></div>
       <div class="seg-info"><span class="pill">${esc(c.name)} ${sg.carrierCode} ${sg.number}</span><span class="pill">${esc(api.aircraftName(sg.aircraft.code))}</span><span class="pill">${dur(api.durationMinutes(sg.duration))}</span></div>
       <div class="seg-time"><b>${hm(sg.arrival.at)}</b><small>${dShort(sg.arrival.at)}</small></div><div class="seg-line"><i></i></div>
-      <div class="seg-place"><b>${esc(B?.city)} · ${sg.arrival.iataCode}</b><small>${esc(B?.name)} · Terminal ${sg.arrival.terminal}</small></div>
+      <div class="seg-place"><b>${placeH(sg.arrival.iataCode)}</b><small>${esc(B?.name)} · Terminal ${sg.arrival.terminal}</small></div>
     </div>`;
     if (i < segs.length - 1) {
       const lay = Math.round((new Date(segs[i + 1].departure.at) - new Date(sg.arrival.at)) / 6e4);
-      html += `<div class="layover">${ic('clock')}Escale de ${dur(lay)} à ${esc(B?.city)} (${sg.arrival.iataCode})</div>`;
+      html += `<div class="layover"><span class="lay-ic">${ic('clock')}</span><span class="lay-t">Escale à <b>${esc(apCity(sg.arrival.iataCode))}</b> <span class="code-l">(${sg.arrival.iataCode})</span></span><span class="lay-d">${dur(lay)}</span></div>`;
     }
   });
   return `${html}</div>`;
@@ -1006,7 +1026,7 @@ SCREENS.flight = {
     const renderFares = () => {
       const it = (leg ? v.back : v.offer.itineraries[0]);
       const sg = it.segments; const mins = api.durationMinutes(it.duration);
-      $('.fare-leg', el).textContent = `${sg[0].departure.iataCode} → ${sg[sg.length - 1].arrival.iataCode} · ${sg.map((x) => `${x.carrierCode} ${x.number}`).join(' + ')} · ${dur(mins)}`;
+      $('.fare-leg', el).textContent = `${placeT(sg[0].departure.iataCode)} → ${placeT(sg[sg.length - 1].arrival.iataCode)} · ${sg.map((x) => `${x.carrierCode} ${x.number}`).join(' + ')} · ${dur(mins)}`;
       const x = track.scrollLeft;
       track.innerHTML = F.fares.map((fa) => fareCard(fa, fa.key === F.fare.key, mins)).join('');
       track.scrollLeft = x;
@@ -1015,11 +1035,11 @@ SCREENS.flight = {
     };
     renderFares();
     // tarif choisi au centre dès l'ouverture
-    requestAnimationFrame(() => { const c = $('.fc.is-on', track); if (c) track.scrollLeft = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2; });
+    requestAnimationFrame(() => { const c = $('.fc.is-on', track); if (c) track.scrollLeft = c.offsetLeft - 16; });
     el._refresh = renderFares; // prix à jour si un passager a changé de type entre-temps
     el.addEventListener('click', (e) => {
       const fb = e.target.closest('[data-fare]');
-      if (fb) { F.fare = F.fares.find((x) => x.key === fb.dataset.fare); renderFares(); fb.blur(); const c = $('.fc.is-on', track); c?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); return; }
+      if (fb) { F.fare = F.fares.find((x) => x.key === fb.dataset.fare); renderFares(); fb.blur(); const c = $('.fc.is-on', track); if (c) track.scrollTo({ left: c.offsetLeft - 16, behavior: reduceMotion.matches ? 'auto' : 'smooth' }); return; }
       const lb = e.target.closest('[data-leg]');
       if (lb) { leg = +lb.dataset.leg; renderFares(); return; }
       if (e.target.closest('[data-next]')) push('travelers');
@@ -1236,7 +1256,7 @@ SCREENS.seats = {
       const wide = cols.length > 7;
       const mine = F.seats[sm.segmentId] || (F.seats[sm.segmentId] = {});
       const owner = Object.fromEntries(Object.entries(mine).map(([tid, n]) => [n, tid]));
-      $('.seg-tabs', el).innerHTML = F.seatmaps.length > 1 ? F.seatmaps.map((m, i) => `<button class="chip ${i === seg ? 'is-on' : ''}" type="button" data-seg="${i}">${m.departure.iataCode} → ${m.arrival.iataCode}</button>`).join('') : '';
+      $('.seg-tabs', el).innerHTML = F.seatmaps.length > 1 ? F.seatmaps.map((m, i) => `<button class="chip ${i === seg ? 'is-on' : ''}" type="button" data-seg="${i}">${esc(apCity(m.departure.iataCode))} → ${esc(apCity(m.arrival.iataCode))}</button>`).join('') : '';
       $('.seat-head', el).innerHTML = seatPax.length > 1 ? seatPax.map((t, i) => `<button class="pax-chip ${t.id === cur ? 'is-on' : ''}" type="button" data-pax="${t.id}"><i>${i + 1}</i>${esc(t.first || `Passager ${i + 1}`)} ${mine[t.id] ? `<em>${mine[t.id]}</em>` : ''}</button>`).join('') : '';
       const byNum = new Map(deck.seats.map((x) => [x.number, x]));
       const c = api.carrierInfo(sm.carrierCode);
@@ -1358,7 +1378,7 @@ SCREENS.payment = {
       total = flightTotal();
       const ratio = +F.offer.price.base / +F.offer.price.grandTotal;
       lines = [[`Billets · ${plural(F.travelers.length, 'passager', 'passagers')} · ${F.fare.label}`, F.fare.total * ratio], ['Taxes et frais aéroport', F.fare.total * (1 - ratio)], ['Sièges', F.seatFees || 0]];
-      head = `<div class="tk-head"><span class="al">${badge(v.carrier)}<span>${esc(v.carrier.name)}<small>${v.from} → ${v.to}${v.back ? ' · aller-retour' : ''}</small></span></span><span class="pill pill--blue">${dShort(v.dep)}</span></div>`;
+      head = `<div class="tk-head"><span class="al">${badge(v.carrier)}<span>${esc(v.carrier.name)}<small>${placeH(v.from)} → ${placeH(v.to)}${v.back ? ' · aller-retour' : ''}</small></span></span><span class="pill pill--blue">${dShort(v.dep)}</span></div>`;
     } else {
       total = +H.offer.price.total;
       lines = [[`${H.offer.room.description.text} · ${plural(H.nights, 'nuit', 'nuits')}`, +H.offer.price.base], ['Taxes de séjour et frais', total - +H.offer.price.base]];
@@ -1543,7 +1563,7 @@ SCREENS.trips = {
         }
         const v = api.viewOffer(b.order.flightOffers[0]);
         return `<button class="trip card" type="button" data-id="${b.id}" style="animation-delay:${i * 40}ms"><span class="trip-top"><span class="al">${badge(v.carrier)}<span>${esc(v.carrier.name)}</span></span><span class="pill pill--ok">Confirmé</span></span>
-          <span class="trip-route">${v.from}${ic('plane')}${v.to}${v.back ? `<span class="pill">Aller-retour</span>` : ''}</span>
+          <span class="trip-route"><span>${placeH(v.from)}</span>${ic('plane')}<span>${placeH(v.to)}</span>${v.back ? `<span class="pill">Aller-retour</span>` : ''}</span>
           <span class="trip-meta">${dWeek(v.dep)} · ${hm(v.dep)} · ${plural(b.order.travelers.length, 'passager', 'passagers')} · PNR ${b.pnr}</span></button>`;
       }).join('') : `<div class="card empty">${ic('ticket')}<h3>${when === 'next' ? 'Aucun voyage prévu' : 'Aucun voyage passé'}</h3><p>Vos réservations apparaîtront ici, sur ce téléphone.</p><button class="lg-btn lg-btn--blue" type="button" data-book style="margin-top:14px">${ic('search')}<span>Réserver un vol</span></button></div>`;
     };
@@ -1631,6 +1651,7 @@ function personSheet({ title, person, member = false, onSave, onDelete }) {
 }
 
 SCREENS.profile = {
+  tab: 'profile',
   render() {
     let me = loadMe();
     let members = loadMembers();
@@ -1840,7 +1861,7 @@ function fillOnboardingCard() {
   if (!card) return;
   const res = api.flightOffersSync({ originLocationCode: 'ALG', destinationLocationCode: 'IST', departureDate: api.addDays(today, 14), adults: 1 });
   const v = res.data.map(api.viewOffer).find((x) => x.stops === 0);
-  if (v) card.innerHTML = `<div><b>${hm(v.dep)}</b><small>${v.from} · ${dShort(v.dep)}</small></div><div class="tc-mid">${ic('takeoff')}${dur(v.minutes)}</div><div class="tc-r"><b>${hm(v.arr)}</b><small>${v.to} · ${dShort(v.arr)}</small></div>`;
+  if (v) card.innerHTML = `<div><b>${hm(v.dep)}</b><small>${placeH(v.from)} · ${dShort(v.dep)}</small></div><div class="tc-mid">${ic('takeoff')}${dur(v.minutes)}</div><div class="tc-r"><b>${hm(v.arr)}</b><small>${placeH(v.to)} · ${dShort(v.arr)}</small></div>`;
 }
 wireOnboarding();
 
@@ -1848,7 +1869,6 @@ wireOnboarding();
 home.addEventListener('click', (e) => {
   const b = e.target.closest('[data-svc]');
   if (!b || b.dataset.svc === S.mode) return;
-  window.DZTabbar?.select(b.dataset.svc);
   setMode(b.dataset.svc);
 });
 

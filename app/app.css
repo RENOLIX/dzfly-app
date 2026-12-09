@@ -973,3 +973,95 @@ dialog.sheet.sheet--filters {
 .fl-city { color: #3c4a5e; font-weight: 600; }
 .fl-code { color: #3c4a5e; font-weight: 500; opacity: .8; white-space: nowrap; }
 .fl-stop em { max-width: 72px; overflow: hidden; text-overflow: ellipsis; font-weight: 650; }
+
+/* Code IATA entre parenthèses : noir plus clair que la ville */
+.code-l { color: #3c4a5e; font-weight: 500; opacity: .75; white-space: nowrap; }
+.glass-dark .code-l, .offer-bottom .code-l { color: inherit; opacity: .75; }
+.trip-route > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trip-route { gap: 8px; font-size: 18px; letter-spacing: -.2px; } .trip-route .code-l { font-size: 14px; } .trip-route .ic { flex: 0 0 18px; width: 18px; height: 18px; }
+/* Escale dans le détail du vol : bandeau en verre, sans couleur */
+.layover {
+  margin: 4px 0 12px 64px; padding: 8px 10px 8px 8px; border-radius: 16px; gap: 10px; color: var(--ink); font-size: 13px; font-weight: 550;
+  background: linear-gradient(135deg, rgba(236, 242, 252, .9), rgba(255, 255, 255, .55));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), inset 0 0 0 1.5px rgba(15, 31, 56, .05), 0 4px 14px rgba(15, 31, 56, .06);
+}
+.lay-ic { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 10px; background: rgba(255, 255, 255, .85); box-shadow: 0 1px 3px rgba(15, 31, 56, .08); }
+.lay-ic .ic { width: 16px; height: 16px; color: var(--ink); opacity: .7; }
+.lay-t { flex: 1; min-width: 0; color: var(--sub); }
+.lay-t b { color: var(--ink); font-weight: 700; }
+.lay-d { padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(15, 31, 56, .06); }
+/* Case à cocher façon iOS : carré arrondi, coche qui se dessine */
+.check { align-items: center; gap: 12px; padding: 4px 2px; -webkit-tap-highlight-color: transparent; }
+.check input {
+  -webkit-appearance: none; appearance: none; position: relative; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; flex: 0 0 24px;
+  border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.6px #b8c4d6; cursor: pointer;
+  transition: background .2s, box-shadow .2s, transform .35s var(--spring);
+}
+.check input::after {
+  content: ""; width: 13px; height: 10px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M1.5 5.2 4.8 8.5 11.5 1.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10'%3E%3Cpath d='M1.5 5.2 4.8 8.5 11.5 1.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(.4); opacity: 0; transition: transform .35s var(--spring), opacity .15s;
+}
+.check input:checked { background: var(--blue); box-shadow: 0 4px 12px rgba(22, 103, 240, .3); }
+.check input:checked::after { transform: none; opacity: 1; }
+.check input:active { transform: scale(.88); }
+.check input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.check span { color: var(--sub); font-size: 13px; line-height: 1.45; }
+/* paiement à la livraison : badge cash entier */
+.pay-logo--cash { min-width: 64px; }
+
+/* ---------- Tarifs : cartes compactes, bordure nette, prix toujours visible ---------- */
+.fare-sec { margin: 0 -16px 4px; }
+.fc-track { gap: 10px; padding: 12px 16px 18px; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; }
+.fc {
+  flex: 0 0 min(80%, 300px); max-width: none; padding: 0 0 14px; scroll-snap-align: start;
+  border: 1.5px solid rgba(15, 31, 56, .08); border-radius: 24px; background: rgba(255, 255, 255, .9);
+  box-shadow: 0 6px 20px rgba(15, 31, 56, .06);
+  transition: border-color .25s, box-shadow .25s, transform .35s var(--spring);
+}
+.fc.is-on { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(22, 103, 240, .12), 0 10px 26px rgba(22, 103, 240, .14); }
+.fc-top { grid-template-columns: 44px minmax(0, 1fr) 26px; gap: 11px; padding: 14px 14px 12px; background: none; border-bottom: 1px solid rgba(15, 31, 56, .06); }
+.fc--seatPlus .fc-top { background: none; }
+.fc--seatBiz .fc-top, .fc--seatFirst .fc-top { background: linear-gradient(135deg, #1b2c4d, #0f1f38); border-bottom-color: transparent; }
+.fc-seat { width: 44px; height: 44px; border-radius: 14px; background: var(--soft); box-shadow: none; color: var(--ink); }
+.fc-seat .ic { width: 24px; height: 24px; stroke-width: 1.6; }
+.fc--seatBiz .fc-seat, .fc--seatFirst .fc-seat { background: rgba(255, 255, 255, .12); color: #fff; }
+.fc-name { min-width: 0; }
+.fc-name b { font: 800 15.5px/1.15 var(--ui); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-name small { margin-top: 2px; font-size: 11.5px; }
+.fc-check { width: 26px; height: 26px; background: transparent; box-shadow: inset 0 0 0 1.6px rgba(15, 31, 56, .15); }
+.fc--seatBiz .fc-check, .fc--seatFirst .fc-check { box-shadow: inset 0 0 0 1.6px rgba(255, 255, 255, .35); }
+.fc.is-on .fc-check { box-shadow: none; }
+.fc-check .ic { width: 15px; height: 15px; }
+.fc-sec { margin: 12px 14px 4px; font-size: 10px; letter-spacing: .8px; }
+.fc-sec--extra { margin-top: 10px; padding-top: 10px; }
+.fc-list { padding: 0 14px; }
+.fc-list li { gap: 9px; padding: 3.5px 0; font-size: 12.5px; line-height: 1.3; }
+.fc-list li span { min-width: 0; overflow-wrap: anywhere; }
+.fc-list .ic { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 0; }
+.fc-price { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: auto 14px 0; padding-top: 12px; border-top: 1px solid rgba(15, 31, 56, .06); color: var(--ink); font-size: 12px; font-weight: 700; }
+.fc-price small { color: var(--sub); font-size: 11.5px; font-weight: 600; }
+.fc-price b { font: 800 21px var(--ui); letter-spacing: -.4px; }
+.fc.is-on .fc-price b { color: var(--blue); }
+.fc-list li.fc-in:first-child { padding-top: 2px; }
+
+/* ---------- Sélecteur Vols / Hébergement : en-tête collant en verre mat ---------- */
+.svc {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 30;
+  background: transparent; isolation: isolate;
+}
+/* le rail gris du sélecteur */
+.svc::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #dfe4ec; transition: background .3s; }
+/* la bande en verre, pleine largeur, qui apparaît une fois collé */
+.svc::before {
+  content: ""; position: absolute; z-index: -2; left: -16px; right: -16px;
+  top: calc(-8px - env(safe-area-inset-top, 0px)); bottom: -10px;
+  background: rgba(236, 239, 244, .72);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow: 0 1px 0 rgba(15, 31, 56, .06), 0 8px 24px rgba(15, 31, 56, .06);
+  opacity: 0; transition: opacity .25s ease-out; pointer-events: none;
+}
+.svc.is-stuck::before { opacity: 1; }
+.svc.is-stuck::after { background: rgba(15, 31, 56, .07); }

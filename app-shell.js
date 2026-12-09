@@ -11,11 +11,13 @@
   const supportsPageVT = 'PageRevealEvent' in window || 'onpagereveal' in window;
 
   const LABELS = {
-    fr: { flights: 'Vols', stays: 'Hébergement', trips: 'Voyages', help: 'Aide', account: 'Mon compte', nav: 'Navigation' },
-    en: { flights: 'Flights', stays: 'Stays', trips: 'Trips', help: 'Help', account: 'My account', nav: 'Navigation' },
-    ar: { flights: 'رحلات', stays: 'إقامة', trips: 'رحلاتي', help: 'مساعدة', account: 'حسابي', nav: 'التنقل' }
+    fr: { explore: 'Explorer', profile: 'Profil', flights: 'Vols', stays: 'Hébergement', trips: 'Voyages', help: 'Aide', account: 'Mon compte', nav: 'Navigation' },
+    en: { explore: 'Explore', profile: 'Profile', flights: 'Flights', stays: 'Stays', trips: 'Trips', help: 'Help', account: 'My account', nav: 'Navigation' },
+    ar: { explore: 'استكشاف', profile: 'حسابي', flights: 'رحلات', stays: 'إقامة', trips: 'رحلاتي', help: 'مساعدة', account: 'حسابي', nav: 'التنقل' }
   };
   const ICONS = {
+    explore: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    profile: '<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
     flights: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
     stays: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
     trips: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
@@ -23,7 +25,7 @@
     account: '<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>'
   };
   const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
-  const TABS = ['flights', 'stays', 'trips', 'help'];
+  const TABS = ['explore', 'trips', 'help', 'profile'];
   const lang = () => {
     const l = (doc.lang || '').slice(0, 2);
     if (LABELS[l]) return l;
@@ -180,7 +182,9 @@
     }
     function activate(name) {
       if (appMode) { select(name); if (window.DZApp) window.DZApp.tab(name); return; }
+      if (name === 'profile') { select(name); navigate('connexion.html'); return; }
       if (!isHome) { goHome(name); return; }
+      if (name === 'explore') { select(name); if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
       if (name === 'flights' || name === 'stays') {
         if (serviceNow() !== name) {
           const s = document.querySelector('.search-area');
@@ -261,21 +265,21 @@
       syncBadge();
 
       const nav = document.querySelector('.desktop-nav');
-      if (nav) new MutationObserver(() => { if (current === 'flights' || current === 'stays') select(serviceNow()); })
+      if (nav) new MutationObserver(() => { if (current === 'flights' || current === 'stays') select('explore'); })
         .observe(nav, { attributes: true, subtree: true, attributeFilter: ['class'] });
 
       const dlg = document.querySelector('#dialog');
-      if (dlg) new MutationObserver(() => { if (!dlg.open && (current === 'trips' || current === 'help')) select(serviceNow()); })
+      if (dlg) new MutationObserver(() => { if (!dlg.open && (current === 'trips' || current === 'help')) select('explore'); })
         .observe(dlg, { attributes: true, attributeFilter: ['open'] });
 
       let intent = null;
       try { intent = sessionStorage.getItem('dz-intent'); sessionStorage.removeItem('dz-intent'); } catch (e) {}
-      select(serviceNow(), false);
+      select('explore', false);
       if (intent) setTimeout(() => activate(intent), 350);
     } else if (appMode) {
       let intent = null;
       try { intent = sessionStorage.getItem('dz-intent'); sessionStorage.removeItem('dz-intent'); } catch (e) {}
-      select('flights', false);
+      select('explore', false);
       if (intent) setTimeout(() => activate(intent), 500);
     } else {
       pos.style.opacity = '0';
