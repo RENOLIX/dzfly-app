@@ -2,9 +2,9 @@
  * Écrans : accueil (vols / hébergement), résultats, détail du vol, passagers, sièges, récapitulatif,
  * paiement, billet, hôtels, voyages, aide, profil, premier lancement.
  * Les données viennent de ./api.mjs, au format de l'API Amadeus, générées sur le téléphone en attendant la vraie API. */
-import * as api from './api.mjs';
-import { bookingImage, snapshotTicket } from './ticket-image.mjs';
-import { scrollToElement } from './blocks.mjs';
+import * as api from './api.mjs?v=mxglmlc5';
+import { bookingImage, snapshotTicket } from './ticket-image.mjs?v=mxglmlc5';
+import { scrollToElement } from './blocks.mjs?v=mxglmlc5';
 
 /* ---------- Utilitaires ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -253,6 +253,7 @@ function tab(name) {
   const top = stack[stack.length - 1];
   if ((name === 'trips' || name === 'help' || name === 'profile') && top?.name === name) return;
   if (name === 'explore') { toHome(); return; }
+  if (name !== 'flights' && name !== 'stays' && !SCREENS[name]) { toHome(); return; } // onglet inconnu : retour à l'accueil plutôt qu'un écran vide
   if (name === 'flights' || name === 'stays') {
     const changed = S.mode !== name;
     S.mode = name; // la bulle de la barre va directement au bon onglet
