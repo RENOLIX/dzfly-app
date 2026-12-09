@@ -82,6 +82,21 @@ export function loadAirports() {
 }
 export const airport = (code) => INDEX.get(code) || null;
 
+/** Aéroports de la même ville (même nom de ville et même pays, à moins de 90 km), grands et moyens seulement. */
+const CITY_GROUPS = new Map();
+export function cityAirports(code) {
+  if (CITY_GROUPS.has(code)) return CITY_GROUPS.get(code);
+  const A = airport(code);
+  let group = A ? [A] : [];
+  if (A) {
+    const city = norm(A.city);
+    const others = AIRPORTS.filter((b) => b.code !== A.code && b.cc === A.cc && b.size !== 'S' && norm(b.city) === city && km(A, b) < 90);
+    group = [A, ...others].sort((x, y) => ({ L: 0, M: 1, S: 2 }[x.size] - { L: 0, M: 1, S: 2 }[y.size]) || x.code.localeCompare(y.code));
+  }
+  CITY_GROUPS.set(code, group);
+  return group;
+}
+
 /** AMADEUS : GET /v1/reference-data/locations?subType=AIRPORT,CITY&keyword=… */
 export async function searchLocations(keyword, limit = 40) {
   await loadAirports();
@@ -169,6 +184,28 @@ const CARRIERS = [
 ].map(([code, name, cc, hub, color, type]) => ({ code, name, cc, hub, color, type }));
 const CARRIER = new Map(CARRIERS.map((c) => [c.code, c]));
 export const carrierInfo = (code) => CARRIER.get(code) || { code, name: code, color: '#2b4a7a', type: 'full' };
+
+/* Franchise bagages habituelle de chaque compagnie en classe économique, tarif standard. Valeurs indicatives :
+   la vraie API Amadeus renvoie la franchise exacte du billet. Les compagnies absentes prennent la règle de leur type. cabin : kg en cabine,
+   check : kg par bagage en soute, miles : programme de fidélité. */
+const BAG_RULES = {
+  AH: { cabin: 10, check: 23, miles: 'Air Algérie Plus' }, AF: { cabin: 12, check: 23, miles: 'Flying Blue' }, KL: { cabin: 12, check: 23, miles: 'Flying Blue' },
+  TK: { cabin: 8, check: 23, miles: 'Miles&Smiles' }, EK: { cabin: 7, check: 25, miles: 'Emirates Skywards' }, QR: { cabin: 7, check: 25, miles: 'Privilege Club' },
+  EY: { cabin: 7, check: 23, miles: 'Etihad Guest' }, LH: { cabin: 8, check: 23, miles: 'Miles & More' }, LX: { cabin: 8, check: 23, miles: 'Miles & More' },
+  OS: { cabin: 8, check: 23, miles: 'Miles & More' }, SN: { cabin: 8, check: 23, miles: 'Miles & More' }, BA: { cabin: 23, check: 23, miles: 'British Airways Club' },
+  IB: { cabin: 10, check: 23, miles: 'Iberia Plus' }, AT: { cabin: 10, check: 23, miles: 'Safar Flyer' }, TU: { cabin: 8, check: 23, miles: 'Fidelys' },
+  MS: { cabin: 8, check: 23, miles: 'EgyptAir Plus' }, SV: { cabin: 7, check: 23, miles: 'Alfursan' }, RJ: { cabin: 7, check: 23, miles: 'Royal Club' },
+  AZ: { cabin: 8, check: 23, miles: 'Volare' }, TP: { cabin: 8, check: 23, miles: 'Miles&Go' }, ET: { cabin: 7, check: 23, miles: 'ShebaMiles' }
+};
+export function bagRules(carrier, cabin) {
+  const r = BAG_RULES[carrier.code] || (carrier.type === 'low' ? { cabin: 10, check: 20, miles: '' } : { cabin: 8, check: 23, miles: 'Cumul de miles' });
+  const premium = cabin === 'BUSINESS' || cabin === 'FIRST';
+  return {
+    low: carrier.type === 'low',
+    cabinKg: premium ? Math.max(r.cabin, 12) : r.cabin, cabinPieces: premium ? 2 : 1,
+    checkKg: premium ? 32 : r.check, miles: r.miles
+  };
+}
 const NUMERIC = { AH: '124', TK: '235', AF: '057', EK: '176', QR: '157', SV: '065', MS: '077', TU: '199', AT: '147' };
 
 const AIRCRAFT = {
@@ -284,13 +321,26 @@ export function flightOffersSync(p) {
   }
   if (p.nonStop) for (let i = plans.length - 1; i >= 0; i--) if (plans[i].via) plans.splice(i, 1);
 
+  // Villes à plusieurs aéroports (Istanbul IST/SAW, Paris CDG/ORY, Londres LHR/LGW/STN...) :
+  // une compagnie part de sa base si elle est dans la ville (Pegasus depuis Sabiha), sinon parfois
+  // d'un autre aéroport de la ville. Tirage à part, pour ne pas changer les horaires déjà générés.
+  const groupO = cityAirports(O.code); const groupD = cityAirports(D.code);
+  const pickAirport = (A, group, carrier, ar) => {
+    if (group.length < 2) return A;
+    const hub = group.find((g) => g.code === carrier.hub);
+    if (hub) return hub;
+    return ar() < 0.3 ? ar.pick(group.filter((g) => g.code !== A.code)) : A;
+  };
+
   const data = plans.map((plan, i) => {
     const or = rng(`${O.code}-${D.code}-${p.departureDate}-${i}-${plan.carrier.code}`);
+    const ar = rng(`ap-${O.code}-${D.code}-${p.departureDate}-${i}`);
+    const Oi = pickAirport(O, groupO, plan.carrier, ar); const Di = pickAirport(D, groupD, plan.carrier, ar);
     const dep = or.int(66, 280) * 5; // 05:30 → 23:20
-    const out = buildItinerary(O, D, p.departureDate, or, plan.carrier, plan.via, dep);
+    const out = buildItinerary(Oi, Di, p.departureDate, or, plan.carrier, plan.via, dep);
     const itineraries = [out];
     if (p.returnDate) {
-      const back = buildItinerary(D, O, p.returnDate, or, plan.carrier, plan.via, or.int(66, 280) * 5);
+      const back = buildItinerary(Di, Oi, p.returnDate, or, plan.carrier, plan.via, or.int(66, 280) * 5);
       itineraries.push(back);
     }
     let fare = basePrice(dist, plan.carrier, or, daysAhead) * (plan.via ? 0.86 : 1) * (p.returnDate ? 1.78 : 1) * (CABIN_MULT[cabin] || 1);
@@ -313,7 +363,7 @@ export function flightOffersSync(p) {
     pax.forEach((t) => {
       t.fareDetailsBySegment = allSegs.map((s) => ({
         segmentId: s.id, cabin, fareBasis: `${cabin[0]}${plan.carrier.code}DZ`, brandedFare: cabin === 'ECONOMY' ? 'CLASSIC' : 'BUSINESS',
-        class: { ECONOMY: 'Y', PREMIUM_ECONOMY: 'W', BUSINESS: 'J', FIRST: 'F' }[cabin], includedCheckedBags: { quantity: bags }
+        class: { ECONOMY: 'Y', PREMIUM_ECONOMY: 'W', BUSINESS: 'J', FIRST: 'F' }[cabin], includedCheckedBags: bags ? { quantity: bags, weight: bagRules(plan.carrier, cabin).checkKg, weightUnit: 'KG' } : { quantity: 0 }
       }));
     });
     return {
@@ -403,7 +453,7 @@ export function deleteBooking(id) { writeStore(readStore().filter((b) => b.id !=
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 function reference(r, n = 6) { let s = ''; for (let i = 0; i < n; i++) s += (i % 2 && r() < 0.5) ? String(r.int(2, 9)) : LETTERS[r.int(0, LETTERS.length - 1)]; return s; }
 
-export async function createFlightOrder({ offer, travelers, seats, contact, payment, fare }) {
+export async function createFlightOrder({ offer, travelers, seats, contact, payment, promo, fare }) {
   await wait(1200);
   const r = rng(`${offer.id}-${Date.now()}`);
   const pnr = reference(r);
@@ -417,7 +467,7 @@ export async function createFlightOrder({ offer, travelers, seats, contact, paym
   };
   const booking = {
     id: order.id, kind: 'flight', status: 'CONFIRMED', pnr, createdAt: new Date().toISOString(),
-    sortDate: offer.itineraries[0].segments[0].departure.at, order, seats, fare, payment,
+    sortDate: offer.itineraries[0].segments[0].departure.at, order, seats, fare, payment, promo,
     total: fare ? fare.total : +offer.price.grandTotal
   };
   writeStore([...readStore(), booking]);
@@ -489,13 +539,26 @@ export async function searchHotelOffers(p, { delay = 650 } = {}) {
   return { data };
 }
 
-export async function createHotelOrder({ hotel, offer, guests, contact, payment, nights }) {
+/* Codes promo. Le serveur DZ FLY les vérifiera ; en attendant, la liste est ici.
+   pct : pourcentage, max : plafond en DZD, min : montant minimum de la commande, only : 'flight' ou 'hotel'. */
+const PROMOS = {
+  BIENVENUE: { pct: 5, max: 5000, min: 10000, label: '5 % de bienvenue' },
+  DZFLY10: { pct: 10, max: 8000, min: 40000, only: 'flight', label: '10 % sur le vol' }
+};
+export function checkPromo(code, total, kind) {
+  const p = PROMOS[code];
+  if (!p) return { ok: false, error: 'Ce code promo n’existe pas.' };
+  if (p.only && p.only !== kind) return { ok: false, error: p.only === 'flight' ? 'Ce code marche seulement sur les vols.' : 'Ce code marche seulement sur les hôtels.' };
+  if (total < p.min) return { ok: false, error: `Ce code demande une commande d’au moins ${new Intl.NumberFormat('fr-FR').format(p.min)} DZD.` };
+  return { ok: true, label: p.label, amount: Math.min(p.max, Math.round((total * p.pct) / 100 / 100) * 100) };
+}
+export async function createHotelOrder({ hotel, offer, guests, contact, payment, promo, nights }) {
   await wait(1100);
   const r = rng(`${offer.id}-${Date.now()}`);
   const ref = reference(r);
   const booking = {
     id: `HB${reference(r, 10)}`, kind: 'hotel', status: 'CONFIRMED', pnr: ref, createdAt: new Date().toISOString(),
-    sortDate: `${offer.checkInDate}T14:00:00`, hotel, offer, guests, contact, payment, nights, total: +offer.price.total
+    sortDate: `${offer.checkInDate}T14:00:00`, hotel, offer, guests, contact, payment, promo, nights, total: +offer.price.total - (promo?.amount || 0)
   };
   writeStore([...readStore(), booking]);
   return { data: [{ type: 'hotel-booking', id: booking.id, providerConfirmationId: ref }], booking };
@@ -516,6 +579,8 @@ export function viewOffer(offer) {
     bags: offer.travelerPricings[0]?.fareDetailsBySegment[0]?.includedCheckedBags?.quantity ?? 0,
     cabin: offer.travelerPricings[0]?.fareDetailsBySegment[0]?.cabin || 'ECONOMY',
     seatsLeft: offer.numberOfBookableSeats,
+    bagKg: offer.travelerPricings[0]?.fareDetailsBySegment[0]?.includedCheckedBags?.weight || 23,
+    rules: bagRules(carrier, offer.travelerPricings[0]?.fareDetailsBySegment[0]?.cabin || 'ECONOMY'),
     back: offer.itineraries[1] || null
   };
 }

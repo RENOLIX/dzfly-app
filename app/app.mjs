@@ -37,23 +37,23 @@ const P = {
   arrows: '<path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4-4m-4 4 4 4"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  sliders: '<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
   right: '<path d="m9 18 6-6-6-6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
-  seat: '<path d="M7 13V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8"/><path d="M5 13h14v4H5z"/><path d="M7 17v4M17 17v4"/>',
-  bag: '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 20v1M15 20v1"/>',
+  seat: '<path d="M3.2 7.6C2.2 6.2 1.8 4.7 2.4 3.5c.9-1.6 3.3-1.6 4.3-.2.5.7.6 1.5.8 2.4L8.3 10"/><path d="M4.9 10.8 7.9 17"/><path d="M7.8 11h6.8"/><path d="M8 11.2 9.4 14.5H13"/><path d="M15.3 14.5h3.2c.6 0 1.1.5 1.1 1.1v.4a1.7 1.7 0 0 1-1.7 1.7H9.3a1.7 1.7 0 0 1-1.4-.7"/><path d="M8.6 18.6h9.2l.5 2.1a1 1 0 0 1-1 1.2H9.1a1 1 0 0 1-1-1.2Z"/><rect x="16.6" y="2.6" width="3.8" height="6" rx="1.9"/>', // siège d'avion vu de côté, avec le hublot
+  bag: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   ticket: '<path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V7Z"/><path d="M15 7v2m0 3v2m0 3v2"/>',
   bed: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20"/>',
-  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  pin: '<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
   trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
   wifi: '<path d="M5 12.5a11 11 0 0 1 14 0M1.4 9a16 16 0 0 1 21.2 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01"/>',
   pool: '<path d="M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1M2 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 0-4 0M8 9h8"/>',
-  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
   car: '<path d="M5 17h14M3 17v-5l2-5h14l2 5v5M7 17a2 2 0 1 0 4 0M13 17a2 2 0 1 0 4 0"/>',
   gym: '<path d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12"/>',
   spa: '<path d="M12 22c5 0 9-4 9-9-5 0-9 4-9 9Zm0 0c-5 0-9-4-9-9 5 0 9 4 9 9Zm0-9c0-4 2-8 0-11-2 3 0 7 0 11Z"/>',
@@ -66,7 +66,28 @@ const P = {
   trash2: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
-  family: '<circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 20a4.6 4.6 0 0 1 6.5-4.2"/>'
+  family: '<circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M15.5 20a4.6 4.6 0 0 1 6.5-4.2"/>',
+  // filtres : moments de la journée et classes de cabine
+  sunrise: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  cloudsun: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  seatEco: '<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+  seatPlus: '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>',
+  seatBiz: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+  seatFirst: '<path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.27-3.67a.5.5 0 0 1 .8.52l-2.84 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"/><path d="M5 21h14"/>',
+  wide: '<path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/>',
+  refund: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
+  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h8"/>',
+  calendarDay: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  briefcase: '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+  suitcase: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  sofa: '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>',
+  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  calclock: '<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>',
+  xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
 const ARC = '<svg class="arc" viewBox="0 0 100 30" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 28C25 2 75 2 98 28" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/></svg>';
@@ -101,11 +122,16 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
 }
-/* Logo officiel de la compagnie, servi par pics.avs.io d'après son code IATA (AH, TK, AF...).
-   Les initiales restent dessous : sans réseau, ou si le logo manque, on les voit à la place.
-   crossorigin permet de redessiner le logo dans le billet téléchargé. */
-const logoUrl = (code) => `https://pics.avs.io/al_square/120/120/${encodeURIComponent(code)}.png`;
-const badge = (c) => `<span class="al-badge" style="--c:${c.color}">${esc(c.code)}<img class="al-logo" src="${logoUrl(c.code)}" alt="" crossorigin="anonymous" decoding="async" onerror="this.remove()"></span>`;
+/* Logo officiel de la compagnie, rangé dans l'app (app/assets/airlines/<code IATA>.png, 96 × 96).
+   Rien ne vient du réseau, et init() les décode tous pendant l'écran de démarrage :
+   ils s'affichent en même temps que la carte. Si un code n'a pas de logo, on garde les initiales. */
+const logoUrl = (code) => `app/assets/airlines/${encodeURIComponent(code)}.png`;
+const LOGOS = new Set('6E A3 AA AC AF AH AI AK AM AT AV AY AZ BA BG CA CM CX CZ DL DT EK ET EY FR FZ G3 G9 GA GF HF IB JL KE KL KP KQ KU LA LH LO LX ME MH MS MU NH NZ OS PC PK PR QF QR RJ SA SK SN SQ SU SV TG TK TO TP TU U2 UA UL VN VY W6 WB WY'.split(' '));
+const logoCache = [];
+// on y ajoute les images du bloc « Prêt à changer d'horizon » : l'avion est prêt avant qu'on arrive au bloc
+const TAKEOFF_IMAGES = ['assets/takeoff-plane.webp', 'app/assets/takeoff-contrails.webp', 'assets/takeoff-clouds.webp'];
+const preloadLogos = () => Promise.all([...[...LOGOS].map(logoUrl), ...TAKEOFF_IMAGES].map((src) => { const i = new Image(); i.src = src; logoCache.push(i); return i.decode().catch(() => {}); }));
+const badge = (c) => `<span class="al-badge" style="--c:${c.color}">${esc(c.code)}${LOGOS.has(c.code) ? `<img class="al-logo" src="${logoUrl(c.code)}" alt="" decoding="sync">` : ''}</span>`;
 const appBar = (title, right = '', cls = '') => `<header class="ab ${cls}"><button class="icon-btn" type="button" data-back aria-label="Retour">${ic('back')}</button><h1>${esc(title)}</h1><span>${right}</span></header>`;
 function barcodeBars(seed) {
   const r = api.rng(seed); const bars = []; let x = 0;
@@ -149,7 +175,8 @@ async function downloadDataURL(name, url) {
 
 /* ---------- Feuilles (bas d'écran) ---------- */
 const sheet = $('#dz-sheet');
-function openSheet(html, mount) {
+function openSheet(html, mount, variant = '') {
+  sheet.className = `sheet ${variant}`.trim(); // variant : « sheet--filters » pour le panneau de filtres en verre
   sheet.innerHTML = `<div class="sh-grip"></div><div class="sh-wrap" style="display:contents">${html}</div>`;
   if (!sheet.open) sheet.showModal();
   mount?.($('.sh-wrap', sheet));
@@ -518,106 +545,412 @@ function guestsSheet() {
 const flightParams = (s, date = s.departure) => ({
   originLocationCode: s.origin, destinationLocationCode: s.destination, departureDate: date,
   returnDate: s.trip === 'round' ? s.returnDate : undefined, adults: s.adults, children: s.children, infants: s.infants,
-  travelClass: s.cabin, max: 10
+  travelClass: s.cabin, max: 14
 });
 const dayShift = (a, b) => { const d = Math.round((new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) / 864e5); return d > 0 ? `<sup>+${d}</sup>` : ''; };
-function flightCard(v, best, i) {
-  const label = `${esc(v.carrier.name)}, ${hm(v.dep)} ${v.from} vers ${hm(v.arr)} ${v.to}, ${dur(v.minutes)}, ${v.stops ? plural(v.stops, 'escale', 'escales') : 'direct'}, ${money(v.total)}`;
-  return `<button class="fl ${best ? 'fl--best' : ''}" type="button" data-id="${v.id}" aria-label="${label}" style="animation-delay:${Math.min(i, 8) * 45}ms">
-    ${best ? '<span class="fl-tag">Meilleure option</span>' : ''}
-    <span class="fl-head"><span class="al">${badge(v.carrier)}<span>${esc(v.carrier.name)}</span></span><span class="fl-price">${money(v.total)}</span></span>
-    <span class="fl-times">
-      <span class="fl-t"><b>${hm(v.dep)}</b><small>${v.from}</small></span>
-      <span class="fl-mid"><span class="fl-dome">${ic('plane')}</span><small>${dur(v.minutes)}${v.stops ? ` · ${plural(v.stops, 'escale', 'escales')}` : ''}</small></span>
-      <span class="fl-t fl-t--r"><b>${hm(v.arr)}${dayShift(v.dep, v.arr)}</b><small>${v.to}</small></span>
-    </span>
-  </button>`;
+/* ---------- Filtres des résultats ----------
+   Un seul panneau en verre pour trier et filtrer. Tout se calcule sur le téléphone à partir des offres
+   au format Amadeus : prix, classe, compagnies, escales, aéroports de chaque ville, horaires, bagages. */
+const SORTS = [['best', 'Meilleure option'], ['price', 'Prix le plus bas'], ['duration', 'Plus rapide'], ['dep', 'Départ le plus tôt'], ['arr', 'Arrivée la plus tôt']];
+const SLOTS = [[0, 6, 'moon'], [6, 12, 'sunrise'], [12, 18, 'sun'], [18, 24, 'cloudsun']];
+const CABIN_TILES = [['ECONOMY', 'seatEco', 'Siège standard'], ['PREMIUM_ECONOMY', 'seatPlus', 'Plus de place'], ['BUSINESS', 'seatBiz', 'Siège-lit, salon'], ['FIRST', 'seatFirst', 'Suite privée']];
+const WIDE_BODY = new Set(['333', '359', '789', '77W', '388']);
+const STOP_OPTS = [['0', 'Direct'], ['1', '1 escale'], ['2', '2 escales +']];
+const LAY_OPTS = [[0, 'Toutes'], [120, '≤ 2 h'], [180, '≤ 3 h'], [360, '≤ 6 h']];
+const stopsKey = (n) => String(Math.min(n, 2));
+const hourOf = (iso) => +iso.slice(11, 13) + +iso.slice(14, 16) / 60;
+const inSlot = (k, iso) => { const h = hourOf(iso); return h >= SLOTS[k][0] && h < SLOTS[k][1]; };
+const slotLabel = (k) => `${String(SLOTS[k][0]).padStart(2, '0')}:00 – ${String(SLOTS[k][1]).padStart(2, '0')}:00`;
+function legInfo(it) {
+  const s = it.segments;
+  const stops = s.slice(0, -1).map((x, i) => ({ code: x.arrival.iataCode, minutes: Math.round((new Date(s[i + 1].departure.at) - new Date(x.arrival.at)) / 6e4) }));
+  return {
+    from: s[0].departure.iataCode, to: s[s.length - 1].arrival.iataCode, dep: s[0].departure.at, arr: s[s.length - 1].arrival.at,
+    minutes: api.durationMinutes(it.duration), stops: stops.length, via: stops.map((x) => x.code), layovers: stops,
+    maxLay: stops.length ? Math.max(...stops.map((x) => x.minutes)) : 0,
+    wide: s.some((x) => WIDE_BODY.has(x.aircraft.code)), flight: `${s[0].carrierCode} ${s[0].number}`
+  };
 }
+// offre prête pour les filtres et les cartes : la vue habituelle + le détail de chaque trajet
+const withLegs = (v) => ({ ...v, legs: v.offer.itineraries.map(legInfo), refundable: v.carrier.type === 'full' || v.cabin === 'BUSINESS' || v.cabin === 'FIRST' });
+const freshFilters = (cabin) => ({
+  sort: 'best', cabin, pmin: null, pmax: null, carriers: new Set(), stops: new Set(), stopsBack: new Set(), lay: 0, via: new Set(),
+  apDep: new Set(), apArr: new Set(), apBack: new Set(), out: new Set(), back: new Set(), outArr: false, backArr: false,
+  bags: false, refund: false, noNight: false, sameDay: false, wide: false, maxH: null
+});
+const cloneFilters = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v instanceof Set ? new Set(v) : v]));
+const isNight = (iso) => hourOf(iso) < 6;
+function passes(x, f) {
+  const [L, B] = x.legs;
+  if (f.pmin != null && x.total < f.pmin) return false;
+  if (f.pmax != null && x.total > f.pmax) return false;
+  if (f.carriers.size && !f.carriers.has(x.carrier.code)) return false;
+  if (f.stops.size && !f.stops.has(stopsKey(L.stops))) return false;
+  if (B && f.stopsBack.size && !f.stopsBack.has(stopsKey(B.stops))) return false;
+  if (f.lay && x.legs.some((l) => l.maxLay > f.lay)) return false;
+  if (f.via.size && x.legs.some((l) => l.via.some((c) => !f.via.has(c)))) return false;
+  if (f.apDep.size && !f.apDep.has(L.from)) return false;
+  if (f.apArr.size && !f.apArr.has(L.to)) return false;
+  if (B && f.apBack.size && !f.apBack.has(B.from)) return false;
+  if (f.out.size && ![...f.out].some((k) => inSlot(+k, f.outArr ? L.arr : L.dep))) return false;
+  if (B && f.back.size && ![...f.back].some((k) => inSlot(+k, f.backArr ? B.arr : B.dep))) return false;
+  if (f.bags && !x.bags) return false;
+  if (f.refund && !x.refundable) return false;
+  if (f.noNight && x.legs.some((l) => isNight(l.dep) || isNight(l.arr))) return false;
+  if (f.sameDay && x.legs.some((l) => l.arr.slice(0, 10) !== l.dep.slice(0, 10))) return false;
+  if (f.wide && !x.legs.some((l) => l.wide)) return false;
+  if (f.maxH && x.legs.some((l) => l.minutes > f.maxH * 60)) return false;
+  return true;
+}
+function sortFlights(v, key) {
+  if (!v.length) return v;
+  const minP = Math.min(...v.map((x) => x.total)); const minD = Math.min(...v.map((x) => x.minutes));
+  const score = (x) => x.total / minP + (x.minutes / minD) * 0.55;
+  const fns = { best: (a, b) => score(a) - score(b), price: (a, b) => a.total - b.total, duration: (a, b) => a.minutes - b.minutes, dep: (a, b) => a.dep.localeCompare(b.dep), arr: (a, b) => a.arr.localeCompare(b.arr) };
+  return [...v].sort(fns[key] || fns.best);
+}
+// nombre de filtres actifs, pour la pastille du bouton (la classe et le tri n'en sont pas)
+function activeCount(f) {
+  let n = f.pmin != null || f.pmax != null ? 1 : 0;
+  for (const k of ['carriers', 'stops', 'stopsBack', 'via', 'apDep', 'apArr', 'apBack', 'out', 'back']) if (f[k].size) n++;
+  for (const k of ['lay', 'bags', 'refund', 'noNight', 'sameDay', 'wide', 'maxH']) if (f[k]) n++;
+  return n;
+}
+const cityOf = (code) => api.airport(code)?.city || code;
+
+function filterSheet({ search, pool: pool0, filters, focus, onApply }) {
+  const f = cloneFilters(filters);
+  const round = search.trip === 'round';
+  const poolFor = (cabin) => (cabin === search.cabin ? pool0 : api.flightOffersSync(flightParams({ ...search, cabin })).data.map(api.viewOffer).map(withLegs));
+  let pool = poolFor(f.cabin);
+  let moreCarriers = false;
+  const fromPrice = (list) => (list.length ? `dès ${money(Math.min(...list.map((x) => x.total)))}` : null);
+  const bounds = () => { const ps = pool.map((x) => x.total); return ps.length ? [Math.floor(Math.min(...ps) / 100) * 100, Math.ceil(Math.max(...ps) / 100) * 100] : [0, 0]; };
+  const hours = () => { const m = pool.flatMap((x) => x.legs.map((l) => l.minutes)); return m.length ? [Math.floor(Math.min(...m) / 60), Math.ceil(Math.max(...m) / 60)] : [0, 0]; };
+  const sec = (key, title, sub, inner) => `<section class="fs-sec" data-sec="${key}"><h4>${title}${sub ? `<small>${sub}</small>` : ''}</h4>${inner}</section>`;
+  const row = (set, v, label, sub, lead = '') => `<button type="button" class="fs-row" data-set="${set}" data-v="${esc(v)}" aria-pressed="false" ${sub == null ? 'disabled' : ''}><span class="fs-box">${ic('check')}</span>${lead}<span class="fs-row-t">${label}<small>${sub ?? 'Aucun vol'}</small></span></button>`;
+  const flag = (k, icon, label, sub) => `<button type="button" class="fs-row fs-row--switch" data-flag="${k}" aria-pressed="false"><span class="fs-ic">${ic(icon)}</span><span class="fs-row-t">${label}<small>${sub}</small></span><span class="fs-switch" aria-hidden="true"></span></button>`;
+  const tile = (set, v, label, sub, icon = '') => `<button type="button" class="fs-tile" data-set="${set}" data-v="${v}" aria-pressed="false" ${sub == null ? 'disabled' : ''}>${icon ? ic(icon) : ''}<b>${label}</b><small>${sub ?? 'Aucun vol'}</small></button>`;
+  const stopTiles = (set, legIdx) => `<div class="fs-tiles fs-tiles--3">${STOP_OPTS.map(([k, l]) => tile(set, k, l, fromPrice(pool.filter((x) => stopsKey(x.legs[legIdx].stops) === k)))).join('')}</div>`;
+  const slotTiles = (set, legIdx, arrFlag) => `<div class="fs-tiles">${SLOTS.map((s, k) => tile(set, String(k), slotLabel(k), fromPrice(pool.filter((x) => inSlot(k, f[arrFlag] ? x.legs[legIdx].arr : x.legs[legIdx].dep))), s[2])).join('')}</div>
+    <button type="button" class="fs-link" data-flag="${arrFlag}" aria-pressed="false"><span class="fs-mini-switch" aria-hidden="true"></span>Filtrer par heure d’arrivée</button>`;
+  // aéroports : une section par ville dès qu'elle en compte plusieurs dans les résultats
+  const airportSec = (key, set, codes, title) => {
+    const uniq = [...new Set(codes)];
+    if (uniq.length < 2) return '';
+    const city = cityOf(uniq[0]);
+    return sec(key, `${title} · ${esc(city)}`, `${uniq.length} aéroports`, `<div class="fs-list">${uniq.sort().map((c) => row(set, c, `${esc(api.airport(c)?.name || c)} <em>${c}</em>`, fromPrice(pool.filter((x) => (set === 'apDep' ? x.legs[0].from : set === 'apArr' ? x.legs[0].to : x.legs[1]?.from) === c)))).join('')}</div>`);
+  };
+  const build = () => {
+    const [lo, hi] = bounds(); const [h0, h1] = hours();
+    const n = 18; const bins = Array(n).fill(0);
+    pool.forEach((x) => { bins[hi === lo ? 0 : Math.min(n - 1, Math.floor(((x.total - lo) / (hi - lo)) * n))]++; });
+    const peak = Math.max(1, ...bins);
+    const carriers = [...new Map(pool.map((x) => [x.carrier.code, x.carrier])).values()]
+      .map((c) => ({ c, list: pool.filter((x) => x.carrier.code === c.code) }))
+      .sort((a, b) => Math.min(...a.list.map((x) => x.total)) - Math.min(...b.list.map((x) => x.total)));
+    const shown = moreCarriers ? carriers : carriers.slice(0, 5);
+    const vias = [...new Set(pool.flatMap((x) => x.legs.flatMap((l) => l.via)))];
+    const L0 = pool[0]?.legs[0];
+    return `
+      ${sec('sort', 'Trier par', '', `<div class="fs-seg">${SORTS.map(([k, l]) => `<button type="button" data-sort="${k}">${l}</button>`).join('')}</div>`)}
+      ${sec('price', 'Prix', 'total, tous passagers', `<div class="fs-hist" aria-hidden="true">${bins.map((b, i) => `<i data-bin="${i}" style="--h:${b ? 22 + (b / peak) * 78 : 7}%"></i>`).join('')}</div>
+        <div class="fs-range" data-lo="${lo}" data-hi="${hi}"><input type="range" data-p="min" min="${lo}" max="${hi}" step="100" value="${f.pmin ?? lo}" aria-label="Prix minimum"><input type="range" data-p="max" min="${lo}" max="${hi}" step="100" value="${f.pmax ?? hi}" aria-label="Prix maximum"></div>
+        <div class="fs-range-l"><span data-pl="min"></span><span data-pl="max"></span></div>`)}
+      ${sec('cabin', 'Classe', 'les prix changent avec la classe', `<div class="fs-tiles fs-tiles--cabin">${CABIN_TILES.map(([k, icon, sub]) => {
+        const p = k === f.cabin ? pool : poolFor(k);
+        return `<button type="button" class="fs-tile fs-tile--row" data-cabin="${k}" aria-pressed="false"><span class="fs-tile-ic">${ic(icon)}</span><span><b>${CABIN[k]}</b><small>${fromPrice(p) || sub}</small></span></button>`;
+      }).join('')}</div>`)}
+      ${sec('carrier', 'Compagnies', `${carriers.length} compagnie${carriers.length > 1 ? 's' : ''}`, `<div class="fs-list">${shown.map(({ c, list }) => row('carriers', c.code, esc(c.name), `${plural(list.length, 'vol', 'vols')} · ${fromPrice(list)}`, badge(c))).join('')}</div>
+        ${carriers.length > 5 ? `<button type="button" class="fs-more" data-more>${moreCarriers ? 'Afficher moins' : `Afficher les ${carriers.length} compagnies`}</button>` : ''}`)}
+      ${sec('stops', 'Escales à l’aller', L0 ? `${esc(cityOf(L0.from))} → ${esc(cityOf(L0.to))}` : '', stopTiles('stops', 0))}
+      ${round ? sec('stopsBack', 'Escales au retour', L0 ? `${esc(cityOf(L0.to))} → ${esc(cityOf(L0.from))}` : '', stopTiles('stopsBack', 1)) : ''}
+      ${sec('lay', 'Durée de l’escale', 'la plus longue du trajet', `<div class="fs-tiles fs-tiles--4">${LAY_OPTS.map(([m, l]) => `<button type="button" class="fs-tile fs-tile--s" data-lay="${m}" aria-pressed="false"><b>${l}</b></button>`).join('')}</div>`)}
+      ${vias.length ? sec('via', 'Villes d’escale', 'seulement celles-ci', `<div class="fs-list">${vias.sort((a, b) => cityOf(a).localeCompare(cityOf(b))).map((c) => row('via', c, `${esc(cityOf(c))} <em>${c}</em>`, fromPrice(pool.filter((x) => x.legs.some((l) => l.via.includes(c)))))).join('')}</div>`) : ''}
+      ${airportSec('apDep', 'apDep', pool.map((x) => x.legs[0].from), 'Départ')}
+      ${airportSec('apArr', 'apArr', pool.map((x) => x.legs[0].to), 'Arrivée')}
+      ${round ? airportSec('apBack', 'apBack', pool.map((x) => x.legs[1]?.from).filter(Boolean), 'Retour') : ''}
+      ${sec('time', 'Horaires · aller', L0 ? `${esc(cityOf(L0.from))} → ${esc(cityOf(L0.to))}` : '', slotTiles('out', 0, 'outArr'))}
+      ${round ? sec('timeBack', 'Horaires · retour', L0 ? `${esc(cityOf(L0.to))} → ${esc(cityOf(L0.from))}` : '', slotTiles('back', 1, 'backArr')) : ''}
+      ${sec('dur', 'Durée du trajet', '', `<div class="fs-range fs-range--one" data-lo="${h0}" data-hi="${h1}"><input type="range" data-maxh min="${h0}" max="${h1}" step="1" value="${f.maxH ?? h1}" aria-label="Durée maximale"></div>
+        <div class="fs-range-l"><span>${h0} h</span><span data-hl></span></div>`)}
+      ${sec('bags', 'Bagages et tarif', '', `<div class="fs-list">
+        ${flag('bags', 'bag', 'Bagage en soute inclus', 'Au moins une valise dans le prix')}
+        ${flag('refund', 'refund', 'Tarif remboursable', 'Une option remboursable existe pour ce vol')}</div>`)}
+      ${sec('quality', 'Confort du vol', '', `<div class="fs-list">
+        ${flag('noNight', 'moon', 'Éviter les vols de nuit', 'Ni départ ni arrivée entre minuit et 6 h')}
+        ${flag('sameDay', 'calendarDay', 'Arrivée le jour même', 'Pas d’arrivée le lendemain')}
+        ${flag('wide', 'wide', 'Gros porteur', 'A330, A350, 777, 787 ou A380 : plus d’espace à bord')}</div>`)}`;
+  };
+  openSheet(`<div class="fs-head"><button class="icon-btn" type="button" data-close aria-label="Fermer">${ic('close')}</button><h3 id="dz-sheet-title">Trier et filtrer</h3><button type="button" class="fs-clear" data-clear>Tout effacer</button></div>
+    <div class="sh-body fs-body"></div>
+    <div class="fs-foot"><button class="lg-btn lg-btn--blue" type="button" data-apply></button></div>`, (w) => {
+    const body = $('.fs-body', w);
+    const sync = () => {
+      const on = (b, v) => { b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', String(v)); };
+      $$('[data-set]', w).forEach((b) => on(b, f[b.dataset.set].has(b.dataset.v)));
+      $$('[data-flag]', w).forEach((b) => on(b, Boolean(f[b.dataset.flag])));
+      $$('[data-sort]', w).forEach((b) => on(b, f.sort === b.dataset.sort));
+      $$('[data-lay]', w).forEach((b) => on(b, f.lay === +b.dataset.lay));
+      $$('[data-cabin]', w).forEach((b) => on(b, f.cabin === b.dataset.cabin));
+      const r = $('.fs-range:not(.fs-range--one)', w);
+      if (r) {
+        const lo = +r.dataset.lo; const hi = +r.dataset.hi; const a = f.pmin ?? lo; const b = f.pmax ?? hi; const span = hi - lo || 1;
+        r.style.setProperty('--a', String((a - lo) / span)); r.style.setProperty('--b', String((b - lo) / span));
+        $('[data-pl="min"]', w).textContent = money(a); $('[data-pl="max"]', w).textContent = money(b);
+        $$('[data-bin]', w).forEach((i) => { const mid = lo + ((+i.dataset.bin + 0.5) / 18) * span; i.classList.toggle('is-in', mid >= a - span / 36 && mid <= b + span / 36); });
+      }
+      const d = $('.fs-range--one', w);
+      if (d) { const hi = +d.dataset.hi; const lo = +d.dataset.lo; const v = f.maxH ?? hi; d.style.setProperty('--a', '0'); d.style.setProperty('--b', String((v - lo) / (hi - lo || 1))); $('[data-hl]', w).textContent = f.maxH ? `jusqu’à ${v} h` : 'toutes durées'; }
+      const n = pool.filter((x) => passes(x, f)).length;
+      const go = $('[data-apply]', w);
+      go.disabled = !n;
+      go.innerHTML = n ? `<span>Afficher ${plural(n, 'vol', 'vols')}</span>` : '<span>Aucun vol avec ces filtres</span>';
+      $('[data-clear]', w).classList.toggle('is-off', !activeCount(f) && f.sort === 'best' && f.cabin === search.cabin);
+    };
+    const draw = () => { const y = body.scrollTop; body.innerHTML = build(); body.scrollTop = y; sync(); };
+    draw();
+    if (focus) { const s = $(`[data-sec="${focus}"]`, body); if (s) body.scrollTop = s.offsetTop - body.offsetTop - 6; }
+    w.addEventListener('click', (e) => {
+      const t = e.target;
+      const st = t.closest('[data-set]');
+      if (st) { const set = f[st.dataset.set]; const v = st.dataset.v; set.has(v) ? set.delete(v) : set.add(v); sync(); return; }
+      const fl = t.closest('[data-flag]');
+      if (fl) { const k = fl.dataset.flag; f[k] = !f[k]; if (k === 'outArr' || k === 'backArr') draw(); else sync(); return; }
+      const so = t.closest('[data-sort]');
+      if (so) { f.sort = so.dataset.sort; sync(); return; }
+      const la = t.closest('[data-lay]');
+      if (la) { f.lay = +la.dataset.lay; sync(); return; }
+      const cb = t.closest('[data-cabin]');
+      if (cb && cb.dataset.cabin !== f.cabin) { f.cabin = cb.dataset.cabin; pool = poolFor(f.cabin); f.pmin = null; f.pmax = null; f.maxH = null; draw(); return; }
+      if (t.closest('[data-more]')) { moreCarriers = !moreCarriers; draw(); return; }
+      if (t.closest('[data-clear]')) { Object.assign(f, freshFilters(search.cabin)); pool = pool0; moreCarriers = false; draw(); return; }
+      if (t.closest('[data-apply]')) { onApply(f, pool); closeSheet(); }
+    });
+    w.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.p) {
+        const r = t.closest('.fs-range'); const lo = +r.dataset.lo; const hi = +r.dataset.hi;
+        const mn = $('[data-p="min"]', r); const mx = $('[data-p="max"]', r);
+        if (+mn.value > +mx.value) { if (t === mn) mn.value = mx.value; else mx.value = mn.value; }
+        f.pmin = +mn.value <= lo ? null : +mn.value; f.pmax = +mx.value >= hi ? null : +mx.value;
+        sync(); return;
+      }
+      if ('maxh' in t.dataset) { const hi = +t.closest('.fs-range').dataset.hi; f.maxH = +t.value >= hi ? null : +t.value; sync(); }
+    });
+  }, 'sheet--filters');
+}
+
+/* ---------- Favoris ----------
+   Il faut un compte pour garder un vol en favori. Sans compte, le bouton cœur ouvre un panneau qui
+   descend du haut de l'écran (comme l'îlot dynamique de l'iPhone) vers la connexion ou l'inscription. */
+const signedIn = () => Boolean(load('dzfly-account', null));
+const favKey = (v) => `${v.legs[0].flight}|${v.legs[0].dep}|${v.legs[1]?.flight || ''}`;
+const loadFavs = () => new Set(load('dzfly-app-favs', []) || []);
+function topIsland() {
+  let isl = $('#dz-island');
+  if (!isl) {
+    isl = node(`<div id="dz-island" class="island" role="dialog" aria-modal="true" aria-labelledby="dz-island-t" hidden>
+      <div class="island-catch" data-island-close></div>
+      <div class="island-card">
+        <div class="island-top"><span class="island-heart">${ic('heart')}</span><div><b id="dz-island-t">Gardez ce vol en favori</b><p>Connectez-vous pour enregistrer vos vols et suivre leur prix.</p></div>
+          <button class="island-x" type="button" data-island-close aria-label="Fermer">${ic('close')}</button></div>
+        <div class="island-btns"><a class="lg-btn lg-btn--blue" href="connexion.html"><span>Se connecter</span></a><a class="lg-btn island-ghost" href="inscription.html"><span>Créer un compte</span></a></div>
+      </div></div>`);
+    document.body.append(isl);
+    isl.addEventListener('click', (e) => { if (e.target.closest('[data-island-close]')) closeIsland(); });
+  }
+  isl.hidden = false;
+  isl.classList.remove('is-closing');
+  void isl.offsetWidth;
+  isl.classList.add('is-open');
+  $('.island-btns a', isl)?.focus({ preventScroll: true });
+}
+function closeIsland() {
+  const isl = $('#dz-island');
+  if (!isl || isl.hidden) return;
+  isl.classList.remove('is-open');
+  isl.classList.add('is-closing');
+  setTimeout(() => { isl.hidden = true; isl.classList.remove('is-closing'); }, 380);
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeIsland(); });
+
+/* ---------- Carte de vol ---------- */
+const bagText = (v) => (v.bags ? `${v.bags} × ${v.bagKg} kg` : 'Soute en option');
+const cabinText = (v) => (v.rules.low ? 'Petit sac' : `${v.rules.cabinPieces} × ${v.rules.cabinKg} kg`);
+// « Alger (ALG) » : la ville en entier, le code IATA entre parenthèses
+const place = (code) => `<span class="fl-city">${esc(cityOf(code))}</span> <span class="fl-code">(${code})</span>`;
+function legLine(l, label = '') {
+  const pins = l.layovers.map((s, i) => `<span class="fl-stop" style="--x:${((i + 1) / (l.layovers.length + 1)) * 100}%"><i></i><em>${esc(cityOf(s.code))}</em></span>`).join('');
+  return `<span class="fl-leg">
+      ${label ? `<span class="fl-leg-tag">${label}</span>` : ''}
+      <span class="fl-t"><b>${hm(l.dep)}</b><small>${place(l.from)}</small></span>
+      <span class="fl-mid"><small class="fl-dur">${dur(l.minutes)}</small><span class="fl-track">${pins}<span class="fl-plane">${ic('plane')}</span></span><small class="fl-stops ${l.stops ? 'has' : ''}">${l.stops ? plural(l.stops, 'escale', 'escales') : 'Direct'}</small></span>
+      <span class="fl-t fl-t--r"><b>${hm(l.arr)}${dayShift(l.dep, l.arr)}</b><small>${place(l.to)}</small></span>
+    </span>`;
+}
+function flightCard(v, best, i, fav, s) {
+  const [L, B] = v.legs;
+  const label = `${esc(v.carrier.name)}, ${hm(L.dep)} ${L.from} vers ${hm(L.arr)} ${L.to}, ${dur(L.minutes)}, ${L.stops ? `${plural(L.stops, 'escale', 'escales')} à ${L.layovers.map((s) => cityOf(s.code)).join(', ')}` : 'direct'}, ${money(v.total)}`;
+  const lays = v.legs.flatMap((l, k) => l.layovers.map((s) => ({ ...s, back: k === 1 })));
+  const few = v.seatsLeft <= 4;
+  return `<div class="fl ${best ? 'fl--best' : ''}" role="button" tabindex="0" data-id="${v.id}" aria-label="${label}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+    ${best ? '<span class="fl-tag">Meilleure option</span>' : ''}
+    <span class="fl-head">
+      <span class="al">${badge(v.carrier)}<span>${esc(v.carrier.name)}<small>${esc(L.flight)}${B ? ` · ${esc(B.flight)}` : ''} · ${CABIN[v.cabin]}</small></span></span>
+      <button class="fl-fav ${fav ? 'is-on' : ''}" type="button" data-fav aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${ic('heart')}</button>
+    </span>
+    ${legLine(L, B ? 'Aller' : '')}
+    ${B ? legLine(B, 'Retour') : ''}
+    ${lays.length ? `<span class="fl-lays">${lays.map((s) => `<span class="fl-lay">${ic('pin')}${s.back ? 'Retour · ' : ''}Escale à <b>${esc(cityOf(s.code))}</b> · ${dur(s.minutes)}</span>`).join('')}</span>` : ''}
+    <span class="fl-foot">
+      <span class="fl-info">
+        <span class="fl-i" title="Bagage en soute">${ic('suitcase')}${bagText(v)}</span>
+        <span class="fl-i" title="Bagage cabine">${ic('bag')}${cabinText(v)}</span>
+        <span class="fl-i ${few ? 'is-few' : ''}">${ic('seat')}${plural(v.seatsLeft, 'place', 'places')}</span>
+      </span>
+      <span class="fl-price"><b>${money(v.total)}</b><small>${paxCount(s) > 1 ? 'total' : B ? 'aller-retour' : 'par personne'}</small></span>
+    </span>
+  </div>`;
+}
+
 SCREENS.results = {
   render({ search }) {
     const s = search;
-    const f = { stops: 'all', carrier: 'all', time: 'all', bags: false, sort: 'best' };
+    let f = freshFilters(s.cabin);
     let all = [];
+    let favs = loadFavs();
     const el = node(`<section aria-label="Vols disponibles">
-      ${appBar('Vols disponibles', `<button class="icon-btn" type="button" data-sort aria-label="Trier">${ic('sliders')}</button>`)}
+      ${appBar('Vols disponibles', `<button class="icon-btn fs-open" type="button" data-filters aria-label="Trier et filtrer">${ic('sliders')}<span class="fs-count" hidden></span></button>`)}
       <div class="scr-body">
         <div class="chips">
+          <button class="chip" type="button" data-f="sort">Trier ${ic('chev')}</button>
           <button class="chip" type="button" data-f="stops">Escales ${ic('chev')}</button>
           <button class="chip" type="button" data-f="carrier">Compagnies ${ic('chev')}</button>
+          <button class="chip" type="button" data-f="price">Prix ${ic('chev')}</button>
           <button class="chip" type="button" data-f="time">Horaires ${ic('chev')}</button>
           <button class="chip" type="button" data-hotels>Hôtels ${ic('chev')}</button>
         </div>
         <div class="list"></div>
       </div></section>`);
     const list = $('.list', el);
-    const route = () => {};
-    const days = () => {};
+    const chipOn = {
+      sort: () => f.sort !== 'best', stops: () => f.stops.size || f.stopsBack.size || f.lay || f.via.size,
+      carrier: () => f.carriers.size, price: () => f.pmin != null || f.pmax != null, time: () => f.out.size || f.back.size
+    };
     const apply = () => {
-      let v = all.filter((x) => (f.stops === 'all' || (f.stops === 'direct' ? x.stops === 0 : x.stops <= 1))
-        && (f.carrier === 'all' || x.carrier.code === f.carrier)
-        && (!f.bags || x.bags > 0)
-        && (f.time === 'all' || (() => { const h = +x.dep.slice(11, 13); return f.time === 'morning' ? h < 12 : f.time === 'afternoon' ? h >= 12 && h < 18 : h >= 18; })()));
-      const minP = Math.min(...v.map((x) => x.total)); const minD = Math.min(...v.map((x) => x.minutes));
-      const score = (x) => x.total / minP + (x.minutes / minD) * 0.55;
-      const sorters = { best: (a, b) => score(a) - score(b), price: (a, b) => a.total - b.total, duration: (a, b) => a.minutes - b.minutes, dep: (a, b) => a.dep.localeCompare(b.dep) };
-      v = v.sort(sorters[f.sort]);
-      const bestId = v.length ? [...v].sort(sorters.best)[0].id : null;
-      $$('.chip[data-f]', el).forEach((c) => c.classList.toggle('is-on', f[c.dataset.f] !== 'all'));
-      list.innerHTML = v.length ? v.map((x, i) => flightCard(x, x.id === bestId, i)).join('')
-        : `<div class="empty">${ic('plane')}<h3>Aucun vol avec ces filtres</h3><p>Modifiez les escales, la compagnie ou l’horaire.</p><button class="text-btn" type="button" data-reset>Effacer les filtres</button></div>`;
+      const v = sortFlights(all.filter((x) => passes(x, f)), f.sort);
+      const bestId = v.length ? sortFlights(v, 'best')[0].id : null;
+      $$('.chip[data-f]', el).forEach((c) => c.classList.toggle('is-on', Boolean(chipOn[c.dataset.f]())));
+      const n = activeCount(f); const badgeEl = $('.fs-count', el);
+      badgeEl.hidden = !n; badgeEl.textContent = n;
+      list.innerHTML = v.length ? v.map((x, i) => flightCard(x, x.id === bestId, i, favs.has(favKey(x)), s)).join('')
+        : `<div class="empty">${ic('plane')}<h3>Aucun vol avec ces filtres</h3><p>Élargissez le prix, les escales ou les horaires.</p><button class="text-btn" type="button" data-reset>Effacer les filtres</button></div>`;
     };
     const fetchFlights = async () => {
       list.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
       const res = await api.searchFlightOffers(flightParams(s));
-      all = res.data.map(api.viewOffer);
+      all = res.data.map(api.viewOffer).map(withLegs);
       apply();
     };
+    const openFilters = (focus) => filterSheet({
+      search: s, pool: all, filters: f, focus,
+      onApply: (nf, pool) => {
+        if (nf.cabin !== s.cabin) { s.cabin = nf.cabin; S.search.cabin = nf.cabin; persist(); all = pool; }
+        f = nf; apply();
+      }
+    });
+    const openCard = (card) => { const v = all.find((x) => x.id === card.dataset.id); if (v) push('flight', { search: s, view: v }); };
     el.addEventListener('click', (e) => {
       const t = e.target;
-      const d = t.closest('[data-day]');
-      if (d) { s.departure = d.dataset.day; route(); days(); fetchFlights(); return; }
+      const fv = t.closest('[data-fav]');
+      if (fv) {
+        if (!signedIn()) { topIsland(); return; }
+        const v = all.find((x) => x.id === fv.closest('.fl').dataset.id);
+        const k = favKey(v);
+        favs.has(k) ? favs.delete(k) : favs.add(k);
+        save('dzfly-app-favs', [...favs]);
+        fv.classList.toggle('is-on', favs.has(k)); fv.setAttribute('aria-pressed', String(favs.has(k)));
+        return;
+      }
       const card = t.closest('.fl[data-id]');
-      if (card) { const v = all.find((x) => x.id === card.dataset.id); push('flight', { search: s, view: v }); return; }
-      if (t.closest('[data-reset]')) { Object.assign(f, { stops: 'all', carrier: 'all', time: 'all', bags: false }); apply(); return; }
+      if (card) { openCard(card); return; }
+      if (t.closest('[data-reset]')) { f = freshFilters(s.cabin); apply(); return; }
       if (t.closest('[data-hotels]')) {
         const checkOut = s.trip === 'round' ? s.returnDate : api.addDays(s.departure, 3);
         push('hotels', { stay: { city: s.destination, checkIn: s.departure, checkOut, adults: Math.max(1, s.adults + s.children), rooms: 1 } });
         return;
       }
-      if (t.closest('[data-sort]')) { optionsSheet('Trier par', [['best', 'Meilleure option'], ['price', 'Prix le plus bas'], ['duration', 'Durée la plus courte'], ['dep', 'Heure de départ']], f.sort, (val) => { f.sort = val; apply(); }); return; }
+      if (t.closest('[data-filters]')) { openFilters(); return; }
       const chip = t.closest('[data-f]');
-      if (!chip) return;
-      const k = chip.dataset.f;
-      if (k === 'bags') { f.bags = !f.bags; apply(); return; }
-      if (k === 'stops') optionsSheet('Escales', [['all', 'Toutes'], ['direct', 'Direct uniquement'], ['one', '1 escale maximum']], f.stops, (val) => { f.stops = val; apply(); });
-      if (k === 'time') optionsSheet('Heure de départ', [['all', 'Toute la journée'], ['morning', 'Matin (avant 12 h)'], ['afternoon', 'Après-midi (de 12 h à 18 h)'], ['evening', 'Soir (après 18 h)']], f.time, (val) => { f.time = val; apply(); });
-      if (k === 'carrier') {
-        const seen = new Map(all.map((x) => [x.carrier.code, x.carrier.name]));
-        optionsSheet('Compagnies', [['all', 'Toutes les compagnies'], ...[...seen].sort((a, b) => a[1].localeCompare(b[1]))], f.carrier, (val) => { f.carrier = val; apply(); });
-      }
+      if (chip) openFilters({ sort: 'sort', stops: 'stops', carrier: 'carrier', price: 'price', time: 'time' }[chip.dataset.f]);
     });
-    route();
-    days();
+    el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.fl[data-id]')) { e.preventDefault(); openCard(e.target); } });
     fetchFlights();
     return el;
   }
 };
 
 /* ---------- Détail du vol ---------- */
+/* Familles tarifaires, sur le modèle de ce que vendent les compagnies (Light, Classic, Comfort, Flex, Business ;
+   Basic, Regular, Plus chez les low-cost). Chaque tarif dit ce qui est inclus, ce qui ne l'est pas et ce qu'on
+   peut ajouter en payant. Avec la vraie API, ces listes viendront de l'appel Amadeus « Branded Fares Upsell ». */
+const mealFor = (minutes, premium) => (premium ? 'Repas à la carte' : minutes >= 150 ? 'Repas chaud et boissons' : 'Collation et boisson');
 function fareOptions(v) {
-  const t = v.total;
+  const t = v.total; const R = v.rules;
   const r100 = (n) => Math.round(n / 100) * 100;
-  if (v.cabin === 'BUSINESS' || v.cabin === 'FIRST') {
+  const it = (icon, text, off = false) => ({ icon, text, off });
+  const personal = it('briefcase', 'Article personnel sous le siège');
+  const cabinBag = (n = R.cabinPieces, kg = R.cabinKg) => it('bag', `${n} bagage${n > 1 ? 's' : ''} cabine jusqu’à ${kg} kg`);
+  const checked = (n, kg) => it('suitcase', `${n} bagage${n > 1 ? 's' : ''} en soute de ${kg} kg${n > 1 ? ' chacun' : ''}`);
+  const miles = (pct) => it('trophy', R.miles ? `${R.miles} · ${pct} % des miles` : `Cumul de miles · ${pct} %`);
+  const meal = { icon: 'food', meal: true };
+  const fam = (key, label, k, cabin, seat, incl, extra, bags) => {
+    const total = k === 1 ? t : r100(t * k);
+    return { key, label, total, cabin, seat, bags, incl, extra, perks: incl.filter((x) => !x.off && !x.meal).slice(0, 3).map((x) => x.text) };
+  };
+  if (R.low) {
     return [
-      { key: 'biz', label: CABIN[v.cabin], total: t, bags: 2, perks: ['2 bagages en soute de 32 kg', 'Salon et embarquement prioritaire', 'Modification avec frais'] },
-      { key: 'bizflex', label: `${CABIN[v.cabin]} Flex`, total: r100(t * 1.15), bags: 2, perks: ['2 bagages en soute de 32 kg', 'Modification gratuite', 'Remboursable'] }
+      fam('basic', 'Basic', 0.86, v.cabin, 'seatEco', [personal, it('bag', 'Bagage cabine', true), it('suitcase', 'Bagage en soute', true), it('seat', 'Siège attribué au hasard'), it('refund', 'Non remboursable', true)],
+        [it('bag', `Bagage cabine ${R.cabinKg} kg`), it('suitcase', `Bagage en soute de ${R.checkKg} kg`), it('seat', 'Choix du siège'), it('food', 'Repas et boissons à bord'), it('calclock', 'Modification avant le départ')], 0),
+      fam('regular', 'Regular', 1, v.cabin, 'seatEco', [personal, cabinBag(1, R.cabinKg), it('zap', 'Embarquement prioritaire'), it('seat', 'Choix du siège standard'), it('refund', 'Non remboursable', true)],
+        [it('suitcase', `Bagage en soute de ${R.checkKg} kg`), it('food', 'Repas et boissons à bord'), it('calclock', 'Modification avant le départ')], 0),
+      fam('plus', 'Plus', 1.38, v.cabin, 'seatPlus', [personal, cabinBag(1, R.cabinKg), checked(1, R.checkKg), it('zap', 'Embarquement et comptoir prioritaires'), it('seat', 'Siège à l’avant ou au hublot'), it('calclock', 'Modification gratuite avant le départ')],
+        [it('food', 'Repas et boissons à bord'), it('refund', 'Remboursement avec frais')], 1)
     ];
   }
+  if (v.cabin === 'BUSINESS' || v.cabin === 'FIRST') {
+    const name = CABIN[v.cabin];
+    const base = [personal, cabinBag(2, R.cabinKg), checked(2, 32), it('zap', 'Accès rapide aux contrôles'), it('zap', 'Enregistrement prioritaire'), meal, it('sofa', 'Accès au salon'), it('seat', v.cabin === 'FIRST' ? 'Suite avec lit plat' : 'Siège-lit, choix inclus'), miles(150)];
+    return [
+      fam('biz', name, 1, v.cabin, v.cabin === 'FIRST' ? 'seatFirst' : 'seatBiz', base, [it('calclock', 'Modification avant le départ'), it('refund', 'Annulation remboursable')], 2),
+      fam('bizflex', `${name} Flex`, 1.15, v.cabin, v.cabin === 'FIRST' ? 'seatFirst' : 'seatBiz', [...base, it('calclock', 'Modification gratuite'), it('refund', 'Remboursable sans frais')], [], 2)
+    ];
+  }
+  const eco = v.cabin; // ECONOMY ou PREMIUM_ECONOMY
   return [
-    { key: 'light', label: 'Light', total: r100(t * 0.91), bags: 0, perks: ['Bagage cabine 10 kg', 'Non modifiable', 'Non remboursable'] },
-    { key: 'classic', label: 'Classic', total: t, bags: Math.max(1, v.bags), perks: [`${Math.max(1, v.bags)} bagage en soute de 23 kg`, 'Choix du siège', 'Modification avec frais'] },
-    { key: 'flex', label: 'Flex', total: r100(t * 1.22), bags: 2, perks: ['2 bagages en soute de 23 kg', 'Modification gratuite', 'Remboursable avec frais'] }
+    fam('light', 'Light', 0.88, eco, 'seatEco', [personal, cabinBag(), it('suitcase', 'Bagage en soute', true), meal, miles(25), it('calclock', 'Non modifiable', true), it('refund', 'Non remboursable', true)],
+      [it('suitcase', `Bagage en soute de ${R.checkKg} kg`), it('seat', 'Choix du siège'), it('sofa', 'Accès au salon')], 0),
+    fam('classic', 'Classic', 1, eco, 'seatEco', [personal, cabinBag(), checked(1, R.checkKg), meal, miles(50), it('refund', 'Non remboursable', true)],
+      [it('seat', 'Choix du siège'), it('sofa', 'Accès au salon'), it('calclock', 'Modification avant le départ'), it('calclock', 'Modification après le départ')], 1),
+    fam('comfort', 'Comfort', 1.12, eco, 'seatPlus', [personal, cabinBag(), checked(1, R.checkKg), meal, it('seat', 'Choix du siège standard'), miles(75), it('refund', 'Non remboursable', true)],
+      [it('seat', 'Siège avec plus d’espace pour les jambes'), it('sofa', 'Accès au salon'), it('calclock', 'Modification avant le départ'), it('calclock', 'Modification après le départ')], 1),
+    fam('flex', 'Flex', 1.28, eco, 'seatPlus', [personal, cabinBag(), checked(2, R.checkKg), meal, it('seat', 'Choix du siège standard'), it('calclock', 'Modification gratuite'), miles(100)],
+      [it('seat', 'Siège avec plus d’espace pour les jambes'), it('sofa', 'Accès au salon'), it('refund', 'Remboursement avec frais')], 2),
+    fam('biz', 'Business', 3.1, 'BUSINESS', 'seatBiz', [personal, cabinBag(2, Math.max(R.cabinKg, 12)), checked(2, 32), it('zap', 'Accès rapide aux contrôles'), it('zap', 'Enregistrement prioritaire'), { icon: 'food', meal: true, premium: true }, it('sofa', 'Accès au salon'), it('seat', 'Siège-lit, choix inclus'), miles(150)],
+      [it('calclock', 'Modification avant le départ'), it('calclock', 'Modification après le départ'), it('refund', 'Annulation remboursable')], 2)
   ];
+}
+/* Carte d'un tarif, dans le carrousel du détail du vol. leg : trajet affiché (aller ou retour), pour le repas. */
+function fareCard(fa, on, legMinutes) {
+  const li = (x, cls) => `<li class="${cls} ${x.off ? 'is-off' : ''}">${ic(x.off ? 'xcircle' : x.icon)}<span>${esc(x.meal ? mealFor(legMinutes, x.premium || fa.cabin === 'BUSINESS' || fa.cabin === 'FIRST') : x.text)}</span></li>`;
+  return `<button class="fc ${on ? 'is-on' : ''} fc--${fa.seat}" type="button" data-fare="${fa.key}" aria-pressed="${on}">
+    <span class="fc-top"><span class="fc-seat">${ic(fa.seat)}</span><span class="fc-name"><b>${esc(fa.label)}</b><small>${CABIN[fa.cabin]}</small></span><span class="fc-check">${ic('check')}</span></span>
+    <span class="fc-sec">Inclus</span>
+    <ul class="fc-list">${fa.incl.map((x) => li(x, 'fc-in')).join('')}</ul>
+    ${fa.extra.length ? `<span class="fc-sec fc-sec--extra">Avec supplément</span><ul class="fc-list">${fa.extra.map((x) => li(x, 'fc-ex')).join('')}</ul>` : ''}
+    <span class="fc-price"><b>${nf.format(fa.total)}</b> DZD</span>
+  </button>`;
 }
 function timeCard(v, extra = '') {
   return `<div class="time-card glass-card ${extra}">
@@ -659,20 +992,36 @@ SCREENS.flight = {
       <div class="scr-body" style="padding-top:16px">
         ${itinBlock('Aller', v.offer.itineraries[0])}
         ${v.back ? itinBlock('Retour', v.back) : ''}
-        <div class="card block"><h3>${ic('ticket')}Choisissez votre tarif</h3><div class="fares"></div></div>
-        <p class="note">Prix total pour ${paxShort(search)}, taxes incluses. ${plural(v.seatsLeft, 'place restante', 'places restantes')} à ce tarif.</p>
+        <div class="fare-sec">
+          <div class="fare-head"><h3>Choisissez votre tarif</h3>${v.back ? '<div class="fare-legs" role="tablist"><button type="button" role="tab" data-leg="0" aria-selected="true">Aller</button><button type="button" role="tab" data-leg="1" aria-selected="false">Retour</button></div>' : ''}</div>
+          <p class="fare-leg"></p>
+          <div class="fc-track"></div>
+        </div>
+        <p class="note">Prix total pour ${paxShort(search)}, taxes incluses. Les services varient selon la compagnie et le tarif choisi.</p>
       </div>
-      <div class="cta-bar"><div class="cta-bar-in"><div class="cta-sum"><span>Total</span><b data-total></b></div><button class="lg-btn lg-btn--blue" type="button" data-next><span>Continuer</span>${ic('right')}</button></div></div>
+      <div class="cta-bar"><div class="cta-bar-in"><div class="cta-sum"><span>Total<small class="cta-seats ${v.seatsLeft <= 4 ? 'is-warn' : ''}">${plural(v.seatsLeft, 'place restante', 'places restantes')}</small></span><b data-total></b></div><button class="lg-btn lg-btn--blue" type="button" data-next><span>Continuer</span>${ic('right')}</button></div></div>
     </section>`);
+    let leg = 0;
+    const track = $('.fc-track', el);
     const renderFares = () => {
-      $('.fares', el).innerHTML = F.fares.map((fa) => `<button class="fare ${fa.key === F.fare.key ? 'is-on' : ''}" type="button" data-fare="${fa.key}"><span class="radio"></span><span><b>${fa.label}</b><ul>${fa.perks.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></span><span class="fare-price">${money(fa.total)}</span></button>`).join('');
+      const it = (leg ? v.back : v.offer.itineraries[0]);
+      const sg = it.segments; const mins = api.durationMinutes(it.duration);
+      $('.fare-leg', el).textContent = `${sg[0].departure.iataCode} → ${sg[sg.length - 1].arrival.iataCode} · ${sg.map((x) => `${x.carrierCode} ${x.number}`).join(' + ')} · ${dur(mins)}`;
+      const x = track.scrollLeft;
+      track.innerHTML = F.fares.map((fa) => fareCard(fa, fa.key === F.fare.key, mins)).join('');
+      track.scrollLeft = x;
       $('[data-total]', el).textContent = money(F.fare.total);
+      $$('[data-leg]', el).forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.leg === leg)));
     };
     renderFares();
+    // tarif choisi au centre dès l'ouverture
+    requestAnimationFrame(() => { const c = $('.fc.is-on', track); if (c) track.scrollLeft = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2; });
     el._refresh = renderFares; // prix à jour si un passager a changé de type entre-temps
     el.addEventListener('click', (e) => {
       const fb = e.target.closest('[data-fare]');
-      if (fb) { F.fare = F.fares.find((x) => x.key === fb.dataset.fare); renderFares(); return; }
+      if (fb) { F.fare = F.fares.find((x) => x.key === fb.dataset.fare); renderFares(); fb.blur(); const c = $('.fc.is-on', track); c?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); return; }
+      const lb = e.target.closest('[data-leg]');
+      if (lb) { leg = +lb.dataset.leg; renderFares(); return; }
       if (e.target.closest('[data-next]')) push('travelers');
     });
     return el;
@@ -982,7 +1331,7 @@ SCREENS.summary = {
             <div class="sum-grid">
               <div><small>Passager</small><b>${esc(`${p0.first} ${p0.last.charAt(0)}.`)}${more ? ` +${more}` : ''}</b></div>
               <div><small>Siège</small><b>${esc(seat0)}</b></div>
-              <div><small>Classe</small><b>${CABIN[v.cabin]} · ${esc(F.fare.label)}</b></div>
+              <div><small>Classe</small><b>${CABIN[F.fare.cabin || v.cabin]} · ${esc(F.fare.label)}</b></div>
             </div>
           </div>
           <button class="lg-btn lg-btn--blue" type="button" data-book><span>Réserver ce vol</span></button>
@@ -994,14 +1343,15 @@ SCREENS.summary = {
 };
 
 /* ---------- Paiement (commun vols / hôtels) ---------- */
+const CASH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>';
 const METHODS = [
-  { key: 'cib', logo: 'CIB', color: '#0b6b3a', name: 'Carte CIB', sub: 'Page de paiement sécurisée SATIM' },
-  { key: 'edahabia', logo: 'EDA', color: '#e0a100', name: 'Carte Edahabia', sub: 'Algérie Poste · page sécurisée SATIM' },
-  { key: 'cash', logo: 'DZD', color: '#1667f0', name: 'Espèces en agence', sub: 'Réservation gardée 24 h, à régler en agence' }
+  { key: 'card', logos: '<span class="pay-logo pay-logo--cib">CIB</span><span class="pay-logo pay-logo--eda">EDAHABIA</span>', name: 'Carte CIB / Edahabia', sub: 'Paiement en ligne sur la page sécurisée SATIM' },
+  { key: 'cod', logos: `<span class="pay-logo pay-logo--cash">${CASH_IC}<em>CASH</em></span>`, name: 'Paiement à la livraison', sub: 'Votre billet est livré chez vous, vous payez à la remise' }
 ];
 SCREENS.payment = {
   render({ kind }) {
-    let method = 'cib';
+    let method = 'card';
+    let promo = null; // { code, label, amount }
     let lines; let total; let head;
     if (kind === 'flight') {
       const v = F.view;
@@ -1015,32 +1365,55 @@ SCREENS.payment = {
       head = `<div class="tk-head"><span class="al"><span class="al-badge" style="--c:#1667f0">${ic('bed', 'ic--s')}</span><span>${esc(H.item.hotel.displayName)}<small>${dShort(H.offer.checkInDate)} → ${dShort(H.offer.checkOutDate)}</small></span></span></div>`;
     }
     const el = node(`<section aria-label="Paiement">${appBar('Paiement')}<div class="scr-body">
-      <div class="card block">${head}<ul class="lines" style="margin-top:12px">${lines.map(([l, n]) => `<li><span>${esc(l)}</span><b>${money(n)}</b></li>`).join('')}<li class="total"><span>Total à payer</span><b>${money(total)}</b></li></ul></div>
+      <div class="card block">${head}<ul class="lines" style="margin-top:12px">${lines.map(([l, n]) => `<li><span>${esc(l)}</span><b>${money(n)}</b></li>`).join('')}<li class="promo-line" hidden><span data-promo-label></span><b data-promo-amount></b></li><li class="total"><span>Total à payer</span><b data-grand>${money(total)}</b></li></ul></div>
       <div class="card block"><h3>${ic('card')}Moyen de paiement</h3><div class="pays"></div>
         
+        <div class="promo">
+          <label class="promo-in">${ic('ticket')}<input type="text" data-promo placeholder="Code promo" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="20" aria-label="Code promo"></label>
+          <button class="promo-btn" type="button" data-promo-go>Appliquer</button>
+        </div>
+        <p class="promo-msg" data-promo-msg aria-live="polite"></p>
         <label class="check" style="margin-top:12px"><input type="checkbox" data-cgv> <span>J’accepte les conditions de vente et la politique de confidentialité de DZ FLY.</span></label>
       </div></div>
       <div class="cta-bar"><div class="cta-bar-in"><button class="lg-btn lg-btn--blue" type="button" data-pay>${ic('shield')}<span></span></button></div></div></section>`);
+    const due = () => total - (promo?.amount || 0);
     const renderPays = () => {
-      $('.pays', el).innerHTML = METHODS.map((m) => `<button class="pay ${m.key === method ? 'is-on' : ''}" type="button" data-m="${m.key}"><span class="radio"></span><span class="pay-logo" style="background:${m.color}">${m.logo}</span><span><b>${m.name}</b><small>${m.sub}</small></span></button>`).join('');
-      $('[data-pay] span', el).textContent = method === 'cash' ? 'Confirmer la réservation' : `Payer ${money(total)}`;
+      $('.pays', el).innerHTML = METHODS.map((m) => `<button class="pay ${m.key === method ? 'is-on' : ''}" type="button" data-m="${m.key}"><span class="radio"></span><span class="pay-logos">${m.logos}</span><span><b>${m.name}</b><small>${m.sub}</small></span></button>`).join('');
+      $('[data-pay] span', el).textContent = method === 'cod' ? `Commander · ${money(due())} à la livraison` : `Payer ${money(due())}`;
+      const pl = $('.promo-line', el);
+      pl.hidden = !promo;
+      if (promo) { $('[data-promo-label]', el).textContent = `Code ${promo.code} · ${promo.label}`; $('[data-promo-amount]', el).textContent = `− ${money(promo.amount)}`; }
+      $('[data-grand]', el).textContent = money(due());
     };
+    const applyPromo = () => {
+      const inp = $('[data-promo]', el); const msg = $('[data-promo-msg]', el);
+      const code = inp.value.trim().toUpperCase();
+      if (promo && promo.code === code) return;
+      if (!code) { promo = null; msg.textContent = ''; msg.className = 'promo-msg'; renderPays(); return; }
+      const r = api.checkPromo(code, total, kind);
+      promo = r.ok ? { code, label: r.label, amount: r.amount } : null;
+      msg.textContent = r.ok ? `Réduction de ${money(r.amount)} appliquée.` : r.error;
+      msg.className = `promo-msg ${r.ok ? 'is-ok' : 'is-bad'}`;
+      renderPays();
+    };
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-promo]')) { e.preventDefault(); applyPromo(); e.target.blur(); } });
     renderPays();
     el.addEventListener('click', async (e) => {
       const m = e.target.closest('[data-m]');
       if (m) { method = m.dataset.m; renderPays(); return; }
+      if (e.target.closest('[data-promo-go]')) { applyPromo(); return; }
       if (!e.target.closest('[data-pay]')) return;
       if (!$('[data-cgv]', el).checked) { toast('Acceptez les conditions pour continuer.'); $('[data-cgv]', el).closest('.check').animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); return; }
-      const busy = node(`<div class="busy" role="alert"><div class="busy-card"><div class="spin"></div><b>${method === 'cash' ? 'Enregistrement de la réservation…' : 'Paiement sécurisé en cours…'}</b><small>Ne fermez pas l’application</small></div></div>`);
+      const busy = node(`<div class="busy" role="alert"><div class="busy-card"><div class="spin"></div><b>${method === 'cod' ? 'Enregistrement de la commande…' : 'Paiement sécurisé en cours…'}</b><small>Ne fermez pas l’application</small></div></div>`);
       document.body.append(busy);
       try {
         let booking;
         if (kind === 'flight') {
           await api.priceFlightOffer(F.offer);
           const travelers = F.travelers.map((t) => ({ id: t.id, dateOfBirth: t.birth || null, gender: t.title === 'MME' ? 'FEMALE' : 'MALE', name: { firstName: t.first.toUpperCase(), lastName: t.last.toUpperCase() }, travelerType: t.type, nationality: t.nationality, documents: t.passport ? [{ documentType: 'PASSPORT', number: t.passport }] : [] }));
-          ({ booking } = await api.createFlightOrder({ offer: F.offer, travelers, seats: F.seats, contact: F.contact, payment: method, fare: { key: F.fare.key, label: F.fare.label, total } }));
+          ({ booking } = await api.createFlightOrder({ offer: F.offer, travelers, seats: F.seats, contact: F.contact, payment: method, promo, fare: { key: F.fare.key, label: F.fare.label, total: due() } }));
         } else {
-          ({ booking } = await api.createHotelOrder({ hotel: H.item.hotel, offer: H.offer, guests: H.guest, contact: H.contact, payment: method, nights: H.nights }));
+          ({ booking } = await api.createHotelOrder({ hotel: H.item.hotel, offer: H.offer, guests: H.guest, contact: H.contact, payment: method, promo, nights: H.nights }));
         }
         busy.remove();
         updateBadge();
@@ -1191,7 +1564,7 @@ SCREENS.trips = {
 const FAQ = [
   ['Comment réserver un vol ?', 'Choisissez le départ, la destination, la date et les passagers, puis « Rechercher des vols ». Sélectionnez un vol, un tarif, renseignez les passagers, choisissez vos sièges et confirmez le paiement.'],
   ['Les horaires et les prix sont-ils définitifs ?', 'Ils sont donnés à titre indicatif. Le prix total, taxes incluses, est confirmé juste avant le paiement.'],
-  ['Quels moyens de paiement seront acceptés ?', 'Carte CIB et carte Edahabia (paiement sur la page sécurisée SATIM), ou espèces en agence DZ FLY.'],
+  ['Quels moyens de paiement seront acceptés ?', 'La carte CIB et la carte Edahabia, sur la page sécurisée SATIM. Vous pouvez aussi choisir la livraison du billet et payer en cash à la remise.'],
   ['Puis-je choisir mon siège ?', 'Oui, après la saisie des passagers. Les places à l’avant et aux sorties de secours coûtent un supplément, affiché quand vous les touchez. Le bouton en haut à droite place tout le monde automatiquement.'],
   ['Où retrouver mon billet ?', 'Dans l’onglet « Voyages ». Ouvrez la réservation pour voir le billet et le télécharger en image : il arrive dans Téléchargements/DZ FLY sur Android, dans Photos sur iPhone.'],
   ['Puis-je annuler une réservation ?', 'Ouvrez la réservation dans « Voyages » puis touchez la corbeille. Les conditions dépendent du tarif choisi (Light, Classic ou Flex).'],
@@ -1503,8 +1876,9 @@ async function init() {
   history.replaceState({ dz: 0 }, '');
   if (!firstRun) chrome();
   updateBadge();
-  // les deux premières offres sont visibles dès l'ouverture : on attend leurs photos, sans dépasser 0,9 s
+  // les deux premières offres sont visibles dès l'ouverture : on attend leurs photos, sans dépasser 0,9 s.
+  // Les logos des compagnies (384 Ko en tout) sont décodés en même temps, pour être prêts sur tous les écrans.
   const imgs = $$('#offer-row img').slice(0, 2).map((i) => i.decode().catch(() => {}));
-  await Promise.race([Promise.all(imgs), new Promise((r) => setTimeout(r, 900))]);
+  await Promise.race([Promise.all([...imgs, preloadLogos()]), new Promise((r) => setTimeout(r, 900))]);
 }
 init().catch((err) => console.error(err)).finally(() => requestAnimationFrame(showHome));

@@ -212,8 +212,8 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); overscroll-beha
 ::view-transition-old(root) { animation: dz-page-out .32s cubic-bezier(.4, 0, .2, 1) both; }
 ::view-transition-new(root) { animation: dz-page-in .42s cubic-bezier(.2, .8, .2, 1) both; }
 ::view-transition-group(dz-tabbar) { animation-duration: .45s; }
-@keyframes dz-page-out { to { opacity: 0; transform: scale(.97); filter: blur(4px); } }
-@keyframes dz-page-in { from { opacity: 0; transform: translateY(18px) scale(1.01); filter: blur(6px); } }
+@keyframes dz-page-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes dz-page-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* Navigateurs sans transitions entre pages : fondu géré en JavaScript */
 html.dz-fade body > *:not(.dz-tabbar) { animation: dz-page-in .42s cubic-bezier(.2, .8, .2, 1) both; }
@@ -231,3 +231,103 @@ html.dz-leaving body > *:not(.dz-tabbar) { animation: dz-page-out .26s cubic-bez
   html.dz-fade body > *, html.dz-leaving body > *, .dz-switching .search-card { animation: none !important; }
   .dz-tabbar, .dz-tab, .dz-tab svg { transition: none; }
 }
+
+/* Connexion / Inscription : la pastille glisse dès l'appui (changement sur place, sans rechargement) */
+.account-tabs::before { transition: transform .42s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.account-tabs a { transition: color .25s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { .account-tabs::before { transition: none; } }
+
+/* Mot de passe : œil pour afficher ou masquer */
+.pw-wrap { position: relative; display: block; margin-block-end: 15px; }
+.pw-wrap input { margin-block-end: 0 !important; padding-inline-end: 50px !important; }
+.pw-eye {
+  position: absolute; inset-block: 0; inset-inline-end: 5px; margin-block: auto; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 10px; color: #5c7183; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: background .2s, color .2s, transform .3s cubic-bezier(.3, 1.45, .5, 1);
+}
+.pw-eye:active { transform: scale(.88); }
+.pw-eye:focus-visible { outline: 2px solid #087ca5; outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .pw-eye:hover { background: #e9f0f6; color: #203a54; } }
+.pw-eye svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: opacity .2s, transform .3s cubic-bezier(.3, 1.45, .5, 1); }
+.pw-eye .pw-eye-off { opacity: 0; transform: scale(.6) rotate(-12deg); }
+.pw-eye[aria-pressed="true"] { color: #203a54; }
+.pw-eye[aria-pressed="true"] .pw-eye-on { opacity: 0; transform: scale(.6) rotate(12deg); }
+.pw-eye[aria-pressed="true"] .pw-eye-off { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .pw-eye svg { transition: opacity .15s; transform: none !important; } }
+
+/* ================= Connexion / Inscription au style de l'application =================
+   Mêmes couleurs, champs, boutons et verre que les écrans de réservation (app/app.css). */
+.account-page {
+  --a-ink: #0f1f38; --a-sub: #6c7890; --a-faint: #9aa5b8; --a-soft: #f2f4f8; --a-blue: #1a6ef5;
+  --a-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --a-spring: cubic-bezier(.3, 1.45, .5, 1);
+  background: #eceff4; color: var(--a-ink); font-family: var(--a-ui); -webkit-tap-highlight-color: transparent;
+}
+.account-page .account-layout { display: block; max-width: 560px; min-height: 100svh; margin: 0 auto; }
+.account-page .account-cover {
+  position: relative; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px;
+  padding: calc(70px + env(safe-area-inset-top, 0px)) 24px 92px; border-radius: 0 0 34px 34px;
+  background: linear-gradient(180deg, rgba(6, 31, 64, .1) 0%, rgba(6, 31, 64, .2) 45%, rgba(6, 31, 64, .7) 100%), #0b2a5a url('assets/account-sky.webp') center 40% / cover no-repeat;
+}
+.account-page .account-brand {
+  position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 50%; width: 86px; height: 52px; transform: translateX(-50%);
+}
+.account-page .account-brand img { object-position: center; filter: brightness(0) invert(1); }
+.account-page .account-slogan { margin: 0; color: #fff; font: 800 26px/1.15 var(--a-ui); letter-spacing: -.5px; text-shadow: 0 2px 16px rgba(0, 20, 50, .35); }
+.account-page .account-slogan em { margin-top: 2px; color: rgba(255, 255, 255, .82); font: 500 17px/1.3 var(--a-ui); letter-spacing: 0; font-style: normal; }
+.account-page .account-surface { display: block; position: relative; z-index: 1; margin-top: -70px; padding: 0 14px calc(120px + env(safe-area-inset-bottom, 0px)); }
+.account-page .account-back {
+  position: fixed; z-index: 20; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(14px, calc(50% - 266px)); inset-inline-start: auto;
+  display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; color: #fff; font-size: 0;
+  background: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 6px 18px rgba(0, 20, 50, .18); transition: transform .35s var(--a-spring);
+}
+.account-page .account-back:active { transform: scale(.9); }
+.account-page .account-back:hover { text-decoration: none; }
+.account-page .account-back svg { width: 22px; height: 22px; }
+.account-page .account-inner {
+  width: 100%; padding: 16px 16px 18px; border-radius: 28px;
+  background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 14px 40px rgba(0, 25, 60, .14);
+}
+/* onglets : même pastille que Vols / Hébergement */
+.account-page .account-tabs { width: 100%; margin: 0 0 18px; padding: 4px; border: 0; background: rgba(15, 31, 56, .07); box-shadow: none; }
+.account-page .account-tabs::before { inset-block: 4px; background: #fff; box-shadow: 0 1px 2px rgba(15, 31, 56, .08), 0 4px 12px rgba(15, 31, 56, .1); }
+.account-page .account-tabs a { min-height: 44px; gap: 8px; color: var(--a-sub); font: 650 14.5px/1 var(--a-ui); }
+.account-page .account-tabs a[aria-current="page"] { color: var(--a-ink); font-weight: 700; }
+.account-page .account-tabs a svg { width: 18px; height: 18px; }
+.account-page .account-inner h1 { margin: 0 4px; color: var(--a-ink); font: 750 25px/1.15 var(--a-ui); letter-spacing: -.4px; }
+.account-page .account-lead { margin: 6px 4px 18px; max-width: none; color: var(--a-sub); font-size: 14px; line-height: 1.5; }
+/* champs : comme les formulaires passagers */
+.account-page .account-form label { display: block; margin: 0 0 6px 4px; color: var(--a-sub); font: 650 12px var(--a-ui); }
+.account-page .account-form input, .account-page .account-phone {
+  min-height: 52px; margin-block-end: 14px; border: 1.5px solid transparent; border-radius: 16px; background: var(--a-soft);
+  color: var(--a-ink); font: 600 16px var(--a-ui); transition: border-color .2s, background .2s;
+}
+.account-page .account-form input { padding: 13px 15px; }
+.account-page .account-form input::placeholder { color: var(--a-faint); font-weight: 500; }
+.account-page .account-form input:focus { outline: none; border-color: var(--a-blue); background: #fff; }
+.account-page .account-form input:disabled { -webkit-text-fill-color: var(--a-faint); }
+.account-page .account-phone input { min-height: 49px; margin: 0; border: 0; background: transparent; }
+.account-page .account-phone span { color: var(--a-ink); font: 700 15px var(--a-ui); border-inline-end-color: #dfe4ec; }
+.account-page .account-phone:focus-within { outline: none; border-color: var(--a-blue); background: #fff; }
+.account-page .account-name-row { gap: 10px; }
+.account-page .pw-wrap { margin-block-end: 14px; }
+.account-page .pw-eye { border-radius: 12px; color: var(--a-sub); }
+/* bouton : le bouton bleu de l'application */
+.account-page .account-cta-row { margin-top: 6px; }
+.account-page .account-submit, .account-page .account-submit-compact {
+  justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 22px; border-radius: 999px;
+  background: var(--a-blue); color: #fff; font: 650 16px/1.2 var(--a-ui); box-shadow: 0 10px 22px rgba(26, 110, 245, .28);
+  transition: transform .35s var(--a-spring);
+}
+.account-page .account-submit:active { transform: scale(.97); }
+.account-page .account-submit svg { width: 18px; height: 18px; }
+.account-page .account-preview { justify-content: center; margin-top: 14px; color: var(--a-sub); font-size: 12.5px; text-align: center; }
+.account-page .account-alternate { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(15, 31, 56, .07); color: var(--a-sub); font-size: 13.5px; text-align: center; }
+.account-page .account-alternate a { color: var(--a-blue); font-weight: 700; }
+@media (min-width: 761px) {
+  .account-page .account-cover { position: relative; height: auto; align-self: auto; }
+}
+@media (hover: hover) and (pointer: fine) { .account-page .account-submit:hover { background: #1561de; } }
+html[dir=rtl] .account-page .account-back { left: auto; right: max(14px, calc(50% - 266px)); }

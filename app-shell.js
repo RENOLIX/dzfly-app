@@ -313,6 +313,98 @@
   });
   addEventListener('pageshow', (e) => { if (e.persisted) doc.classList.remove('dz-leaving'); });
 
+  /* ---------- Œil pour afficher le mot de passe ----------
+     Un <span role="button"> plutôt qu'un <button> : il reste utilisable même dans un fieldset désactivé. */
+  const EYE = '<svg class="pw-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>' +
+    '<svg class="pw-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08a10.74 10.74 0 0 1 11.21 6.57 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5a10.75 10.75 0 0 1-15.42-5.15 1 1 0 0 1 0-.7 10.75 10.75 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>';
+  function passwordEyes(root) {
+    root.querySelectorAll('input[type="password"]:not([data-eye])').forEach((input) => {
+      input.dataset.eye = '1';
+      const wrap = document.createElement('span');
+      wrap.className = 'pw-wrap';
+      input.replaceWith(wrap);
+      const eye = document.createElement('span');
+      eye.className = 'pw-eye';
+      eye.setAttribute('role', 'button');
+      eye.tabIndex = 0;
+      eye.setAttribute('aria-pressed', 'false');
+      eye.setAttribute('aria-label', 'Afficher le mot de passe');
+      if (input.id) eye.setAttribute('aria-controls', input.id);
+      eye.innerHTML = EYE;
+      wrap.append(input, eye);
+    });
+  }
+  passwordEyes(document);
+  // Écoute globale : marche aussi pour le formulaire remplacé lors du passage Connexion / Inscription
+  function flipEye(eye) {
+    const input = eye.parentElement.querySelector('input');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', String(show));
+    eye.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  }
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest('.pw-eye')) e.preventDefault(); }); // garde le clavier ouvert
+  document.addEventListener('click', (e) => { const eye = e.target.closest('.pw-eye'); if (eye) flipEye(eye); });
+  document.addEventListener('keydown', (e) => { const eye = e.target.closest?.('.pw-eye'); if (eye && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flipEye(eye); } });
+
+  /* ---------- Connexion / Inscription sans rechargement ----------
+     Les deux pages ne diffèrent que par le formulaire : on garde la page, la pastille glisse tout de suite
+     et seul le contenu change. L'autre page est chargée en avance pour que l'échange soit instantané. */
+  function accountSwap() {
+    const tabs = document.querySelector('.account-tabs');
+    let lang = 'fr'; try { lang = JSON.parse(localStorage.getItem('dzfly-language')) || 'fr'; } catch (e) { /* rien */ }
+    if (!tabs || lang !== 'fr') return; // traductions : on garde la navigation normale
+    const inner = tabs.parentElement;
+    const pageOf = (href) => new URL(href, location.href).pathname.split('/').pop().replace('.html', '');
+    const cache = new Map();
+    const load = (href) => {
+      const key = pageOf(href);
+      if (!cache.has(key)) {
+        cache.set(key, fetch(href).then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'text/html')).catch(() => { cache.delete(key); return null; }));
+      }
+      return cache.get(key);
+    };
+    const keep = (d) => ({ inner: d.querySelector('.account-inner'), title: d.title, page: d.body.dataset.page });
+    cache.set(document.body.dataset.page, Promise.resolve(document.cloneNode(true)));
+    const other = tabs.querySelector('a:not([aria-current])');
+    if (other) (window.requestIdleCallback || setTimeout)(() => load(other.href));
+    let busy = false;
+    async function show(href, push) {
+      const page = pageOf(href);
+      if (busy || page === document.body.dataset.page) return;
+      busy = true;
+      tabs.classList.remove('is-switching');
+      document.body.dataset.page = page; // la pastille part tout de suite (transition CSS)
+      tabs.querySelectorAll('a').forEach((a) => { if (pageOf(a.href) === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      const d = await load(href);
+      if (!d) { location.href = href; return; }
+      const next = keep(d);
+      const out = [...inner.children].filter((n) => n !== tabs);
+      const fresh = [...next.inner.children].filter((n) => !n.matches('.account-tabs')).map((n) => document.importNode(n, true));
+      const fade = !reduce && out.length;
+      if (fade) await Promise.all(out.map((n) => n.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 140, easing: 'ease-in', fill: 'forwards' }).finished));
+      out.forEach((n) => n.remove());
+      inner.append(...fresh);
+      passwordEyes(inner);
+      if (fade) fresh.forEach((n, i) => n.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 30, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+      document.title = next.title;
+      if (push) history.pushState({ account: page }, '', href);
+      busy = false;
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('.account-tabs a, .account-alternate a');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const page = pageOf(a.href);
+      if (page !== 'connexion' && page !== 'inscription') return;
+      e.preventDefault();
+      show(a.href, true);
+    }, true);
+    addEventListener('popstate', () => { const p = pageOf(location.href); if (p === 'connexion' || p === 'inscription') show(location.href, false); });
+    history.replaceState({ account: document.body.dataset.page }, '');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', accountSwap);
+  else accountSwap();
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
 })();
