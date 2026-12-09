@@ -18,16 +18,21 @@
     /* Au premier lancement, on marque la page tout de suite pour que l'écran de bienvenue passe avant l'accueil */
     try { if (!JSON.parse(localStorage.getItem('dzfly-app-onboarded'))) document.documentElement.classList.add('dz-first'); }
     catch (e) { document.documentElement.classList.add('dz-first'); }
+    /* L'accueil reste caché derrière l'écran de démarrage tant que app.mjs ne l'a pas rempli.
+       Si le script plante, on l'affiche quand même au bout de 5 s. */
+    document.documentElement.classList.add('dz-boot');
+    setTimeout(function () { document.documentElement.classList.remove('dz-boot'); }, 5000);
   </script>
+  <link rel="preload" href="assets/logo-original.png" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="takeoff.css">
   <link rel="stylesheet" href="app/app.css">
-<link rel="stylesheet" href="app-shell.css?v=mxbulbts">
-<script src="glass-surface.js?v=mxbulbts" defer></script>
-<script src="app-shell.js?v=mxbulbts" defer></script>
+<link rel="stylesheet" href="app-shell.css?v=mxggi8ab">
+<script src="glass-surface.js?v=mxggi8ab" defer></script>
+<script src="app-shell.js?v=mxggi8ab" defer></script>
 </head>
 <body class="dz-body">
   <div class="onb" id="dz-onb" role="dialog" aria-modal="true" aria-label="Bienvenue sur DZ FLY">

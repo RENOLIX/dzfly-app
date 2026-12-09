@@ -70,22 +70,17 @@ const P = {
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
 const ARC = '<svg class="arc" viewBox="0 0 100 30" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 28C25 2 75 2 98 28" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/></svg>';
-/* Pare-brise de l'avion (écran des sièges) : 3 vitres bleu clair le long d'un arc */
-const WINDSHIELD = (() => {
-  const P0 = [16, 74]; const P1 = [150, -14]; const P2 = [284, 74];
-  const at = (t, k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t * t * P2[k];
-  const ctl = (a, b, k) => (1 - a) * (1 - b) * P0[k] + ((1 - a) * b + a * (1 - b)) * P1[k] + a * b * P2[k];
-  const part = (a, b) => `<path d="M${at(a, 0).toFixed(1)} ${at(a, 1).toFixed(1)}Q${ctl(a, b, 0).toFixed(1)} ${ctl(a, b, 1).toFixed(1)} ${at(b, 0).toFixed(1)} ${at(b, 1).toFixed(1)}"/>`;
-  return `<svg class="windshield" viewBox="0 0 300 84" aria-hidden="true"><defs><linearGradient id="dz-ws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1fd"/><stop offset="1" stop-color="#c5d9f6"/></linearGradient></defs><g fill="none" stroke="url(#dz-ws)" stroke-width="22" stroke-linecap="round">${part(0.03, 0.3)}${part(0.36, 0.64)}${part(0.7, 0.97)}</g></svg>`;
-})();
+/* Pare-brise de l'avion (écran des sièges) : image du ciel vu du cockpit, transparente autour */
+const WINDSHIELD = '<div class="windshield" aria-hidden="true"></div>';
 const AMEN_ICON = { WIFI: 'wifi', POOL: 'pool', RESTAURANT: 'food', PARKING: 'car', FITNESS_CENTER: 'gym', SPA: 'spa', AIR_CONDITIONING: 'snow', AIRPORT_SHUTTLE: 'bus', ROOM_SERVICE: 'bell' };
 
 /* ---------- État ---------- */
 const S = {
   mode: 'flights',
-  search: load('dzfly-app-search', null) || { origin: 'ALG', destination: 'IST', trip: 'one', departure: api.addDays(today, 14), returnDate: api.addDays(today, 21), adults: 1, children: 0, infants: 0, cabin: 'ECONOMY' },
+  search: load('dzfly-app-search', null) || { v: 2, origin: 'ALG', destination: '', trip: 'one', departure: api.addDays(today, 14), returnDate: api.addDays(today, 21), adults: 1, children: 0, infants: 0, cabin: 'ECONOMY' },
   stay: load('dzfly-app-stay', null) || { city: 'IST', checkIn: api.addDays(today, 14), checkOut: api.addDays(today, 17), adults: 2, rooms: 1 }
 };
+if (S.search.v !== 2) { S.search.v = 2; S.search.destination = ''; }
 if (S.search.departure < today) { S.search.departure = api.addDays(today, 14); S.search.returnDate = api.addDays(today, 21); }
 if (S.search.returnDate <= S.search.departure) S.search.returnDate = api.addDays(S.search.departure, 7);
 if (S.stay.checkIn < today) { S.stay.checkIn = api.addDays(today, 14); S.stay.checkOut = api.addDays(today, 17); }
@@ -106,7 +101,11 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
 }
-const badge = (c) => `<span class="al-badge" style="--c:${c.color}">${esc(c.code)}</span>`;
+/* Logo officiel de la compagnie, servi par pics.avs.io d'après son code IATA (AH, TK, AF...).
+   Les initiales restent dessous : sans réseau, ou si le logo manque, on les voit à la place.
+   crossorigin permet de redessiner le logo dans le billet téléchargé. */
+const logoUrl = (code) => `https://pics.avs.io/al_square/120/120/${encodeURIComponent(code)}.png`;
+const badge = (c) => `<span class="al-badge" style="--c:${c.color}">${esc(c.code)}<img class="al-logo" src="${logoUrl(c.code)}" alt="" crossorigin="anonymous" decoding="async" onerror="this.remove()"></span>`;
 const appBar = (title, right = '', cls = '') => `<header class="ab ${cls}"><button class="icon-btn" type="button" data-back aria-label="Retour">${ic('back')}</button><h1>${esc(title)}</h1><span>${right}</span></header>`;
 function barcodeBars(seed) {
   const r = api.rng(seed); const bars = []; let x = 0;
@@ -241,16 +240,44 @@ function setMode(mode, force = false) {
   if (scrollY > 10) window.scrollTo({ top: 0, behavior: 'smooth' });
   chrome();
 }
+/* Tant qu'aucune destination n'est choisie, le bouton « À » fait défiler des idées de voyage,
+   une toutes les 2,2 s. Il s'arrête quand l'accueil est recouvert ou que l'app passe en arrière-plan. */
+const ROLL = ['IST', 'CDG', 'DXB', 'BCN', 'JED', 'CAI', 'DOH', 'KUL', 'MAD', 'TUN', 'LHR', 'FCO'];
+let rollTimer = 0; let rollAt = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const rollCodes = () => ROLL.filter((c) => c !== S.search.origin && api.airport(c));
+function rollItem(i) {
+  const list = rollCodes();
+  const code = list[i % list.length];
+  return `<span class="sc-roll-item"><strong>${esc(code)}</strong><span>${esc(api.airport(code)?.city || '')}</span></span>`;
+}
+function startRoll() {
+  rollAt = 0;
+  rollTimer = setInterval(() => {
+    const box = $('.sc-roll', zone);
+    if (!box) { clearInterval(rollTimer); return; }
+    if (document.hidden || document.documentElement.classList.contains('dz-lock')) return;
+    rollAt++;
+    const old = box.firstElementChild;
+    box.insertAdjacentHTML('beforeend', rollItem(rollAt));
+    const next = box.lastElementChild;
+    if (reduceMotion.matches) { old?.remove(); return; }
+    next.classList.add('is-in');
+    if (old) { old.classList.replace('is-in', 'is-out') || old.classList.add('is-out'); setTimeout(() => old.remove(), 460); }
+  }, 2200);
+}
 function renderSearch(err = '') {
   if (S.mode === 'stays') return renderStaySearch(err);
   const s = S.search;
   const O = api.airport(s.origin);
   const D = api.airport(s.destination);
+  clearInterval(rollTimer);
   zone.innerHTML = `<div class="card sc">
     <div class="sc-route">
       <button class="sc-ap" type="button" data-pick="origin"><small>De</small><strong>${esc(s.origin)}</strong><span>${esc(O?.city || 'Choisir')}</span></button>
       <button class="sc-mid" type="button" data-swap aria-label="Inverser le départ et l’arrivée">${ARC}<span class="sc-plane">${ic('plane')}</span></button>
-      <button class="sc-ap sc-ap--to" type="button" data-pick="destination"><small>À</small><strong>${esc(s.destination)}</strong><span>${esc(D?.city || 'Choisir')}</span></button>
+      ${D ? `<button class="sc-ap sc-ap--to" type="button" data-pick="destination"><small>À</small><strong>${esc(s.destination)}</strong><span>${esc(D.city)}</span></button>`
+        : `<button class="sc-ap sc-ap--to is-empty" type="button" data-pick="destination" aria-label="Choisir la destination"><small>À</small><span class="sc-roll" aria-hidden="true">${rollItem(0)}</span></button>`}
     </div>
     <div class="sc-opts">
       <button class="sc-opt" type="button" data-trip>${ic('arrows')}<span>${s.trip === 'round' ? 'Aller-retour' : 'Aller simple'}</span></button>
@@ -261,11 +288,13 @@ function renderSearch(err = '') {
     ${err ? `<p class="sc-error" role="alert">${esc(err)}</p>` : ''}
     <button class="lg-btn lg-btn--blue" type="button" data-search>${ic('search')}<span>Rechercher des vols</span></button>
   </div>`;
+  if (!D) startRoll();
 }
 function renderStaySearch(err = '') {
   const st = S.stay;
   const C = api.airport(st.city);
   const nights = Math.max(1, Math.round((new Date(st.checkOut) - new Date(st.checkIn)) / 864e5));
+  clearInterval(rollTimer);
   zone.innerHTML = `<div class="card sc">
     <button class="sc-dest" type="button" data-pick="city">${ic('pin')}<div><small>Destination</small><strong>${esc(C?.city || 'Choisir une ville')}</strong><span>${esc(C ? `${C.country} · ${C.code}` : '')}</span></div></button>
     <div class="sc-opts">
@@ -326,6 +355,7 @@ async function renderOffers() {
   }
 }
 function checkFlight(s) {
+  if (!s.destination) return 'Choisissez votre destination.';
   if (!api.airport(s.origin) || !api.airport(s.destination)) return 'Choisissez l’aéroport de départ et la destination.';
   if (s.origin === s.destination) return 'Le départ et l’arrivée doivent être différents.';
   if (s.departure < today) return 'La date de départ est déjà passée.';
@@ -366,7 +396,9 @@ home.addEventListener('click', (e) => {
   const pick = t.closest('[data-pick]');
   if (pick) { pickAirport(pick.dataset.pick); return; }
   if (t.closest('[data-swap]')) {
-    const s = S.search; [s.origin, s.destination] = [s.destination, s.origin];
+    const s = S.search;
+    if (!s.destination) { pickAirport('destination'); return; }
+    [s.origin, s.destination] = [s.destination, s.origin];
     persist();
     const mid = t.closest('[data-swap]');
     mid.classList.toggle('is-swapped');
@@ -434,7 +466,7 @@ function pickAirport(field) {
       if (field === 'city') S.stay.city = code;
       else {
         const other = field === 'origin' ? 'destination' : 'origin';
-        if (S.search[other] === code) S.search[other] = S.search[field];
+        if (S.search[other] === code) S.search[other] = S.search[field] || (field === 'destination' ? (code === 'ALG' ? 'ORN' : 'ALG') : '');
         S.search[field] = code;
       }
       persist();
@@ -1451,6 +1483,15 @@ home.addEventListener('click', (e) => {
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.DZFlyNative && location.hostname !== 'appassets.androidplatform.net') {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
+/* Enlève l'écran de démarrage. Au premier lancement l'accueil est sous l'écran de bienvenue : pas de fondu. */
+function showHome() {
+  const root = document.documentElement;
+  if (!root.classList.contains('dz-boot')) return;
+  root.classList.remove('dz-boot');
+  if (firstRun) return;
+  root.classList.add('dz-shown');
+  setTimeout(() => root.classList.remove('dz-shown'), 400);
+}
 async function init() {
   $$('[data-icon-slot]').forEach((s) => { s.innerHTML = ic(s.dataset.iconSlot); });
   $$('#dz-home [data-icon]').forEach((s) => { if (!s.firstElementChild) s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'; });
@@ -1458,9 +1499,12 @@ async function init() {
   await api.loadAirports();
   if (firstRun) fillOnboardingCard();
   renderSearch();
-  renderOffers();
+  await renderOffers();
   history.replaceState({ dz: 0 }, '');
   if (!firstRun) chrome();
   updateBadge();
+  // les deux premières offres sont visibles dès l'ouverture : on attend leurs photos, sans dépasser 0,9 s
+  const imgs = $$('#offer-row img').slice(0, 2).map((i) => i.decode().catch(() => {}));
+  await Promise.race([Promise.all(imgs), new Promise((r) => setTimeout(r, 900))]);
 }
-init();
+init().catch((err) => console.error(err)).finally(() => requestAnimationFrame(showHome));

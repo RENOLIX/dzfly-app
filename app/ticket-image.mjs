@@ -231,6 +231,17 @@ async function paintElement(ctx, el, scale, jobs) {
   if (cs.display === 'none' || cs.visibility === 'hidden') return;
   const r = el.getBoundingClientRect();
   if (el instanceof SVGElement) { jobs.push(svgImage(el, scale)); return; }
+  // logo de la compagnie (image chargée avec crossorigin, donc le canvas reste exportable)
+  if (el instanceof HTMLImageElement) {
+    if (!el.complete || !el.naturalWidth) return;
+    await flush(ctx, jobs);
+    ctx.save();
+    rr(ctx, r.left, r.top, r.width, r.height, Math.min(px(cs.borderTopLeftRadius) || 0, r.width / 2));
+    ctx.clip();
+    ctx.drawImage(el, r.left, r.top, r.width, r.height);
+    ctx.restore();
+    return;
+  }
   const radius = px(cs.borderTopLeftRadius);
   if (visibleColor(cs.backgroundColor) && el !== ctx.__root) {
     await flush(ctx, jobs);

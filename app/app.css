@@ -35,7 +35,29 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .ic--l { width: 24px; height: 24px; }
 [hidden] { display: none !important; }
 
+/* ---------- Démarrage ----------
+   Au lancement, app.mjs met un instant à se charger : sans ça, on voyait l'accueil à moitié vide
+   (pas d'icônes, pas de recherche, pas d'offres, logo coupé). On montre le logo sur le fond de l'app
+   jusqu'à ce que tout soit prêt, puis l'accueil apparaît en fondu. */
+html.dz-boot:not(.dz-first) #dz-app, html.dz-boot:not(.dz-first) .dz-tabbar { visibility: hidden; }
+html.dz-boot:not(.dz-first) body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9999;
+  background: #0b2a5a;
+  -webkit-mask: url('../assets/logo-original.png') center / 132px auto no-repeat;
+  mask: url('../assets/logo-original.png') center / 132px auto no-repeat;
+}
+html.dz-shown #dz-app, html.dz-shown .dz-tabbar { animation: dz-appear .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes dz-appear { from { opacity: 0; } to { opacity: 1; } }
+
 /* ---------- Accueil ---------- */
+/* Bouton « À » sans destination : les idées défilent de bas en haut, en gris pour montrer que rien n'est choisi */
+.sc-ap.is-empty .sc-roll { position: relative; display: block; overflow: hidden; }
+.sc-ap.is-empty .sc-roll-item { display: block; }
+.sc-ap.is-empty .sc-roll-item strong { display: block; color: #a9b4c4; }
+.sc-ap.is-empty .sc-roll-item.is-out { position: absolute; inset: 0 0 auto; animation: dz-roll-out .44s cubic-bezier(.4, 0, .2, 1) both; }
+.sc-ap.is-empty .sc-roll-item.is-in { animation: dz-roll-in .44s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes dz-roll-in { from { transform: translate3d(0, 70%, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dz-roll-out { to { transform: translate3d(0, -70%, 0); opacity: 0; } }
 .home { max-width: 560px; margin: 0 auto; padding-bottom: 24px; }
 .home-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 4px; }
 .home-logo {
@@ -223,7 +245,10 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .al-badge {
   display: grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; color: #fff; font: 800 10.5px/1 var(--ui); letter-spacing: .2px;
   background: var(--c, #2b4a7a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 6px rgba(0, 0, 0, .12);
+  position: relative; overflow: hidden;
 }
+/* le logo couvre les initiales dès qu'il est chargé */
+.al-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
 
 /* ---------- Résultats de vols ---------- */
 .dz-route { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; color: var(--sub); font-size: 13px; }
@@ -345,7 +370,9 @@ body.dz-body { background: var(--bg); color: var(--ink); font-family: var(--ui);
 .pax-chip.is-on em { color: #ffb4b6; }
 /* Fuselage blanc en dôme, pare-brise bleu clair en arc */
 .plane { position: relative; margin: 6px auto 0; max-width: 340px; padding: 104px 20px 36px; background: #fff; border: 1px solid #e4e8ee; border-bottom: 0; border-radius: 50% 50% 0 0 / 190px 190px 0 0; box-shadow: 0 10px 30px rgba(15, 31, 56, .05); }
-.windshield { position: absolute; left: 12%; top: 26px; width: 76%; height: auto; }
+/* L'image fait 1213 × 1297 mais le ciel n'occupe que les lignes 30 à 767 : on ne montre que cette bande. */
+.windshield { position: absolute; left: 10%; top: 18px; width: 80%; aspect-ratio: 1213 / 738; background: url(assets/windshield.webp) 0 5.37% / 100% auto no-repeat; pointer-events: none; }
+.plane-info, .legend, .seat-grid { position: relative; }
 .plane-info { text-align: center; margin: 0 0 12px; }
 .plane-info .al { justify-content: center; font-size: 13px; font-weight: 600; }
 .plane-info .al-badge { width: 26px; height: 26px; font-size: 9.5px; }
